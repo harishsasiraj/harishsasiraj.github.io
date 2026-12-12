@@ -263,24 +263,65 @@
     countEl.textContent = lines[Math.min(hits++, lines.length - 1)];
   });
 
-  /* ---- Journey timeline tabs ---- */
+  /* ---- Journey navigator: scroll (or tap) through career phases ---- */
+  const journey = $('#journey'), pin = $('#journeyPin');
   const tabs = $$('.timeline [role="tab"]'), panels = $$('.phase');
-  const fill = $('.timeline-fill'), tShuttle = $('.timeline-shuttle');
+  const fill = $('.timeline-fill'), marker = $('.timeline-marker'), tmLabel = $('.tm-label');
+  const dots = $$('.tl-dot'), pinCount = $('.pin-count b');
+  const N = tabs.length;
+  let curPhase = 0;
+  const canPin = () => !reduce && matchMedia('(min-width: 900px) and (min-height: 640px)').matches;
+  const setMarker = f => {            // f: 0..1 along the track
+    const pct = (0.1 + f * 0.8) * 100;
+    fill.style.width = pct + '%';
+    marker.style.left = pct + '%';
+    dots.forEach((d, k) => d.classList.toggle('passed', (0.1 + k * 0.2) * 100 <= pct + 0.5));
+  };
   const select = (i, focus) => {
+    if (i !== curPhase && panels[curPhase] && !reduce) {
+      const old = panels[curPhase];
+      old.classList.add('leaving');
+      setTimeout(() => old.classList.remove('leaving'), 450);
+    }
+    curPhase = i;
     tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; });
     panels.forEach((p, j) => { p.hidden = i !== j; p.classList.toggle('is-active', i === j); });
-    const pct = ((i + 1) / tabs.length) * 100;
-    fill.style.width = pct + '%';
-    tShuttle.style.left = pct + '%';
+    dots.forEach((d, k) => d.classList.toggle('current', k === i));
+    tmLabel.textContent = $('.mono', tabs[i]).textContent;
+    if (pinCount) pinCount.textContent = String(i + 1).padStart(2, '0');
+    if (!journey.classList.contains('pinned')) setMarker(i / (N - 1));
     if (focus) tabs[i].focus();
   };
+  const range = () => pin.offsetHeight - (innerHeight - 64);
+  const pinTop = () => pin.getBoundingClientRect().top + scrollY - 64;
+  const onJourneyScroll = () => {
+    if (!journey.classList.contains('pinned')) return;
+    const p = Math.max(0, Math.min(1, (scrollY - pinTop()) / range()));
+    setMarker(p);
+    const i = Math.min(N - 1, Math.floor(p * N));
+    if (i !== curPhase) select(i);
+  };
+  const setupPin = () => {
+    const pinned = canPin();
+    journey.classList.toggle('pinned', pinned);
+    fill.style.transition = pinned ? 'none' : '';
+    marker.style.transition = pinned ? 'none' : 'left .7s cubic-bezier(.2,.7,.1,1)';
+    if (pinned) onJourneyScroll(); else setMarker(curPhase / (N - 1));
+  };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(i));
+    t.addEventListener('click', () => {
+      if (journey.classList.contains('pinned')) scrollTo({ top: pinTop() + range() * ((i + 0.5) / N), behavior: reduce ? 'auto' : 'smooth' });
+      else select(i);
+    });
     t.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
-      if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
+      const go = k => { e.preventDefault(); tabs[k].click(); tabs[k].focus(); };
+      if (e.key === 'ArrowRight') go((i + 1) % N);
+      if (e.key === 'ArrowLeft') go((i - 1 + N) % N);
     });
   });
+  addEventListener('scroll', onJourneyScroll, { passive: true });
+  addEventListener('resize', setupPin);
+  select(0); setupPin();
 
   /* ---- Moments reel: drag to scroll ---- */
   const reel = $('#reel');
