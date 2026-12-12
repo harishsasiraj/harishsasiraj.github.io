@@ -323,6 +323,33 @@
   addEventListener('resize', setupPin);
   select(0); setupPin();
 
+
+  /* ---- Page navigator: sticky after the journey, follows the reader ---- */
+  const pnStops = $$('.pn-stops li'), pnFill = $('.pn-fill'), pnMarker = $('.pn-marker');
+  const pnTargets = $$('.pn-stops a').map(a => $(a.getAttribute('href')));
+  const journeyEnd = () => { const j = $('#journey'); return j.getBoundingClientRect().bottom; };
+  const pnUpdate = () => {
+    const show = journeyEnd() < 140;
+    document.body.classList.toggle('pn-on', show);
+    const focus = innerHeight * 0.35;
+    let i = 0;
+    pnTargets.forEach((t, k) => { if (t && t.getBoundingClientRect().top <= focus) i = k; });
+    const last = pnTargets.length - 1;
+    let f = i;
+    if (i < last) {
+      const a = pnTargets[i].getBoundingClientRect().top, b = pnTargets[i + 1].getBoundingClientRect().top;
+      f = i + Math.max(0, Math.min(1, (focus - a) / (b - a)));
+    }
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) f = last;
+    const pct = f / last * 100;
+    pnFill.style.width = pct + '%';
+    pnMarker.style.left = pct + '%';
+    pnStops.forEach((li, k) => { li.classList.toggle('passed', k <= f + 0.001); li.classList.toggle('current', k === Math.round(f)); });
+  };
+  addEventListener('scroll', pnUpdate, { passive: true });
+  addEventListener('resize', pnUpdate);
+  pnUpdate();
+
   /* ---- Moments reel: drag to scroll ---- */
   const reel = $('#reel');
   if (reel) {
@@ -366,11 +393,23 @@
     const f = b.dataset.filter;
     $$('.card').forEach(c => { const show = f === 'all' || c.dataset.type.split(' ').includes(f); c.classList.toggle('out', !show); if (show) pop(c); });
   }));
+  const certList = $('.certs'), certMore = $('#certMore');
   $$('.cert-filter button').forEach(b => b.addEventListener('click', () => {
     $$('.cert-filter button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
     const f = b.dataset.cert;
+    // a category shows all its certificates; "All" goes back to the short list unless expanded
+    if (f !== 'all') certList.classList.add('all');
+    else certList.classList.toggle('all', certMore.getAttribute('aria-expanded') === 'true');
+    certMore.parentElement.hidden = f !== 'all';
     $$('.cert').forEach(c => { const show = f === 'all' || c.dataset.cat === f; c.classList.toggle('out', !show); if (show) pop(c); });
   }));
+  certMore && certMore.addEventListener('click', () => {
+    const open = certMore.getAttribute('aria-expanded') !== 'true';
+    certMore.setAttribute('aria-expanded', open);
+    certList.classList.toggle('all', open);
+    certMore.textContent = open ? 'Show fewer' : 'See all 27 certificates';
+    if (!open) $('#training').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
 
   /* ---- Interests: tap to open on touch ---- */
   $$('.interest').forEach(i => i.addEventListener('click', () => i.classList.toggle('open')));
