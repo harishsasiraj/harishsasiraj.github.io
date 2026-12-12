@@ -605,3 +605,11 @@ section[id], main#top { scroll-margin-top: 70px; }
 
 /* ---------- Certificates: 4 shown, filters appear with See all ---------- */
 .cert-filter[hidden] { display: none; }
+
+/* ---------- Drills video ---------- */
+.drill-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; max-width: 380px; }
+.drill-print { width: 100%; background: #F3EEE4; }
+.drill-print video { display: block; width: 100%; aspect-ratio: 848/480; object-fit: cover; background: #10151F; }
+.drill-print figcaption { color: var(--accent); }
+.drill-wrap .chapter-sub { margin: 0; text-align: right; }
+@media (max-width: 860px) { .drill-wrap { align-items: flex-start; max-width: 100%; } .drill-wrap .chapter-sub { text-align: left; } }
