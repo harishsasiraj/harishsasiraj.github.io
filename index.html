@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B2333'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-style='italic' text-anchor='middle' fill='%23F6F1E8'%3Eh%3C/text%3E%3Ccircle cx='47' cy='42' r='4' fill='%23CB4B2F'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="is-loading">
@@ -32,21 +32,33 @@
 
 <a class="skip" href="#journey">Skip to content</a>
 
-<!-- Scroll progress: a shuttle travels down the rally line -->
-<div class="rally" aria-hidden="true">
-  <svg viewBox="0 0 40 1000" preserveAspectRatio="none"><path id="rallyPath" d="M20 0 C 38 125, 2 250, 20 375 S 38 625, 20 750 S 2 900, 20 1000"/></svg>
-  <span class="rally-shuttle"></span>
+<!-- The match: a shuttle rallies across the screen as you scroll -->
+<div class="match" aria-hidden="true">
+  <svg class="match-trail" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="trail" points=""/></svg>
+  <span class="racket racket-l"></span>
+  <span class="racket racket-r"></span>
+  <span class="match-shuttle"><span class="shuttle-icon"></span></span>
+  <span class="shot-call"></span>
 </div>
+
+<div class="scorecard" aria-hidden="true">
+  <div class="sc-head"><span>Game 1</span><span class="sc-live">Live</span></div>
+  <div class="sc-row me"><span class="sc-serve"></span><span class="sc-name">Harish</span><span class="sc-pts" id="scMe">00</span></div>
+  <div class="sc-row"><span class="sc-serve off"></span><span class="sc-name">Yesterday's me</span><span class="sc-pts">00</span></div>
+  <div class="sc-shot"><span>Shot</span><b id="scShot">Serve</b></div>
+</div>
+<div class="game-over" aria-hidden="true"><p>Game.</p><span>Thanks for staying in the rally.</span></div>
 
 <header class="nav" id="nav">
   <a href="#top" class="nav-mark" aria-label="Back to the top">HR<span>.</span></a>
   <nav aria-label="Chapters">
     <ul id="navList">
       <li><a href="#journey"><i>02</i>Journey</a></li>
-      <li><a href="#shaped"><i>03</i>What shaped me</a></li>
+      <li><a href="#shaped"><i>03</i>Shaped me</a></li>
       <li><a href="#experiences"><i>04</i>Experiences</a></li>
       <li><a href="#interests"><i>05</i>Interests</a></li>
-      <li><a href="#becoming"><i>06</i>Becoming</a></li>
+      <li><a href="#training"><i>06</i>Training</a></li>
+      <li><a href="#becoming"><i>07</i>Becoming</a></li>
       <li><a href="#connect" class="nav-cta">Let's talk</a></li>
     </ul>
   </nav>
@@ -56,7 +68,7 @@
 <main id="top">
 
   <!-- ===================== 01 INTRODUCTION ===================== -->
-  <section class="hero" aria-label="Introduction">
+  <section data-shot="Serve" class="hero" aria-label="Introduction">
     <div class="court-bg" aria-hidden="true"></div>
 
     <div class="hero-meta mono">
@@ -128,7 +140,7 @@
   </div>
 
   <!-- ===================== 02 JOURNEY ===================== -->
-  <section class="chapter journey" id="journey">
+  <section data-shot="Clear" class="chapter journey" id="journey">
     <div class="wrap">
       <header class="chapter-head">
         <p class="kicker mono reveal">02 · My journey</p>
@@ -249,13 +261,15 @@
         <figure class="frame"><button class="frame-btn" data-full="images/school-trophy.jpg"><img src="images/school-trophy.jpg" alt="Carrying the school sports championship trophy" loading="lazy"></button><figcaption><span class="mono">04</span> School sports championship</figcaption></figure>
         <figure class="frame"><button class="frame-btn" data-full="images/academy-group.jpg"><img src="images/academy-group.jpg" alt="Group photo at Winners Sports Academy" loading="lazy"></button><figcaption><span class="mono">05</span> Winners Sports Academy</figcaption></figure>
         <figure class="frame"><button class="frame-btn" data-full="images/trophy-chennai.jpg"><img src="images/trophy-chennai.jpg" alt="Winners with trophies at a badminton tournament in Chennai" loading="lazy"></button><figcaption><span class="mono">06</span> Winners, Chennai</figcaption></figure>
-        <figure class="frame"><button class="frame-btn" data-full="images/imt-class.jpg"><img src="images/imt-class.jpg" alt="Class photo at IMT Ghaziabad" loading="lazy"></button><figcaption><span class="mono">07</span> IMT Ghaziabad</figcaption></figure>
+        <figure class="frame"><button class="frame-btn" data-full="images/beach-trophy.jpg"><img src="images/beach-trophy.jpg" alt="Holding a team trophy with teammates on the beach" loading="lazy"></button><figcaption><span class="mono">07</span> Team trophy on the beach</figcaption></figure>
+        <figure class="frame"><button class="frame-btn" data-full="images/squad-jump.jpg"><img src="images/squad-jump.jpg" alt="Jumping in the air with friends on the beach" loading="lazy"></button><figcaption><span class="mono">08</span> The squad, mid air</figcaption></figure>
+        <figure class="frame"><button class="frame-btn" data-full="images/imt-class.jpg"><img src="images/imt-class.jpg" alt="Class photo at IMT Ghaziabad" loading="lazy"></button><figcaption><span class="mono">09</span> IMT Ghaziabad</figcaption></figure>
       </div>
     </div>
   </section>
 
   <!-- ===================== 03 WHAT SHAPED ME ===================== -->
-  <section class="chapter shaped dark" id="shaped">
+  <section data-shot="Drop shot" class="chapter shaped dark" id="shaped">
     <div class="wrap">
       <header class="chapter-head split">
         <div>
@@ -299,7 +313,7 @@
   </section>
 
   <!-- ===================== 04 EXPERIENCES ===================== -->
-  <section class="chapter experiences" id="experiences">
+  <section data-shot="Smash" class="chapter experiences" id="experiences">
     <div class="wrap">
       <header class="chapter-head split">
         <div>
@@ -472,7 +486,7 @@
   </section>
 
   <!-- ===================== 05 INTERESTS ===================== -->
-  <section class="chapter interests" id="interests">
+  <section data-shot="Net play" class="chapter interests" id="interests">
     <div class="wrap">
       <header class="chapter-head split">
         <div>
@@ -517,11 +531,158 @@
     </div>
   </section>
 
-  <!-- ===================== 06 BECOMING ===================== -->
-  <section class="chapter becoming dark" id="becoming">
+
+  <!-- ===================== 06 TRAINING LOG ===================== -->
+  <section data-shot="Drive" class="chapter training" id="training">
     <div class="wrap">
-      <p class="kicker mono reveal">06 · The person I am becoming</p>
-      <h2 class="big-title reveal">Still learning.<br>Still growing.<br><em>Always moving forward.</em></h2>
+      <header class="chapter-head split">
+        <div>
+          <p class="kicker mono reveal">06 · Off court training</p>
+          <h2 class="reveal">The practice<br><em>nobody sees.</em></h2>
+        </div>
+        <p class="chapter-sub reveal">Alongside the MBA, I've kept a training routine of short courses. They are foundations, not claims of expertise. Tap any certificate to see it, or verify it on Coursera.</p>
+      </header>
+
+      <div class="train-stats reveal">
+        <div class="ts-big"><span class="count" data-to="27">27</span><span class="mono">certificates in 2026</span></div>
+        <ol class="month-bars" aria-label="Certificates completed per month, July to December 2026"><li><span class="bar" style="--h:0.750"><b>6</b></span><span class="mono">Jul</span></li><li><span class="bar" style="--h:1.000"><b>8</b></span><span class="mono">Aug</span></li><li><span class="bar" style="--h:0.125"><b>1</b></span><span class="mono">Sep</span></li><li><span class="bar" style="--h:0.125"><b>1</b></span><span class="mono">Oct</span></li><li><span class="bar" style="--h:0.375"><b>3</b></span><span class="mono">Nov</span></li><li><span class="bar" style="--h:1.000"><b>8</b></span><span class="mono">Dec</span></li></ol>
+        <p class="note ts-note">same habit as the 5am sessions.<br>just a different court.</p>
+      </div>
+
+      <div class="filter cert-filter reveal" role="group" aria-label="Filter certificates">
+        <button class="is-on" data-cert="all" aria-pressed="true">All <i>27</i></button>
+        <button data-cert="Management" aria-pressed="false">Management <i>6</i></button>
+        <button data-cert="People" aria-pressed="false">People and communication <i>8</i></button>
+        <button data-cert="Data" aria-pressed="false">Data and AI <i>6</i></button>
+        <button data-cert="Marketing" aria-pressed="false">Marketing <i>5</i></button>
+        <button data-cert="Accounting" aria-pressed="false">Accounting <i>2</i></button>
+      </div>
+
+      <ul class="certs">
+          <li class="cert" data-cat="Management">
+            <button class="cert-thumb" data-full="images/certs/mgmt.jpg" aria-label="View certificate: Fundamentals of Business Management"><img src="images/certs/mgmt.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Board Infinity</p><h3>Fundamentals of Business Management</h3><p class="cert-meta"><span>Jul 29, 2026</span><a class="cert-verify" href="https://coursera.org/verify/JAZ7RCKJI7KS" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Management">
+            <button class="cert-thumb" data-full="images/certs/dbs.jpg" aria-label="View certificate: Digital Business Strategy"><img src="images/certs/dbs.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of Virginia, Darden</p><h3>Digital Business Strategy</h3><p class="cert-meta"><span>Aug 28, 2026</span><a class="cert-verify" href="https://coursera.org/verify/NKAVGZO1TKTG" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Management">
+            <button class="cert-thumb" data-full="images/certs/dbm.jpg" aria-label="View certificate: Digital Business Models"><img src="images/certs/dbm.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Lund University</p><h3>Digital Business Models</h3><p class="cert-meta"><span>Aug 29, 2026</span><a class="cert-verify" href="https://coursera.org/verify/XI6K6RESLM2Q" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Management">
+            <button class="cert-thumb" data-full="images/certs/macro.jpg" aria-label="View certificate: Business Opportunities and Risks in a Globalized Economy"><img src="images/certs/macro.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">IE Business School</p><h3>Business Opportunities and Risks in a Globalized Economy</h3><p class="cert-meta"><span>Aug 28, 2026</span><a class="cert-verify" href="https://coursera.org/verify/9F2ZNGJGKALR" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Management">
+            <button class="cert-thumb" data-full="images/certs/micro.jpg" aria-label="View certificate: Firm Level Economics: Markets and Allocations"><img src="images/certs/micro.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of Illinois Urbana-Champaign</p><h3>Firm Level Economics: Markets and Allocations</h3><p class="cert-meta"><span>Jul 25, 2026</span><a class="cert-verify" href="https://coursera.org/verify/PNRQTFCPOIJ1" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Management">
+            <button class="cert-thumb" data-full="images/certs/sust.jpg" aria-label="View certificate: First Steps in Making the Business Case for Sustainability"><img src="images/certs/sust.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of Colorado System</p><h3>First Steps in Making the Business Case for Sustainability</h3><p class="cert-meta"><span>Dec 7, 2026</span><a class="cert-verify" href="https://coursera.org/verify/NQRTMBC2LWH9" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="People">
+            <button class="cert-thumb" data-full="images/certs/hrm.jpg" aria-label="View certificate: Preparing to Manage Human Resources"><img src="images/certs/hrm.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of Minnesota</p><h3>Preparing to Manage Human Resources</h3><p class="cert-meta"><span>Oct 28, 2026</span><a class="cert-verify" href="https://coursera.org/verify/BK9MML8JNRTX" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="People">
+            <button class="cert-thumb" data-full="images/certs/ei.jpg" aria-label="View certificate: Emotional Intelligence: Cultivating Immensely Human Interactions"><img src="images/certs/ei.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of Michigan</p><h3>Emotional Intelligence: Cultivating Immensely Human Interactions</h3><p class="cert-meta"><span>Aug 26, 2026</span><a class="cert-verify" href="https://coursera.org/verify/L6HNATF81QN0" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="People">
+            <button class="cert-thumb" data-full="images/certs/bias.jpg" aria-label="View certificate: Unpacking Unconscious Bias in the Workplace"><img src="images/certs/bias.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Coursera</p><h3>Unpacking Unconscious Bias in the Workplace</h3><p class="cert-meta"><span>Aug 23, 2026</span><a class="cert-verify" href="https://coursera.org/verify/899CNTC3CJWR" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="People">
+            <button class="cert-thumb" data-full="images/certs/listen.jpg" aria-label="View certificate: Active Listening: Enhancing Communication Skills"><img src="images/certs/listen.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Starweaver</p><h3>Active Listening: Enhancing Communication Skills</h3><p class="cert-meta"><span>Aug 29, 2026</span><a class="cert-verify" href="https://coursera.org/verify/OWS4A0OSE583" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="People">
+            <button class="cert-thumb" data-full="images/certs/eebw.jpg" aria-label="View certificate: English for Effective Business Writing"><img src="images/certs/eebw.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">HKUST</p><h3>English for Effective Business Writing</h3><p class="cert-meta"><span>Nov 20, 2026</span><a class="cert-verify" href="https://coursera.org/verify/X2MR37V60YAK" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="People">
+            <button class="cert-thumb" data-full="images/certs/hiw.jpg" aria-label="View certificate: High-Impact Business Writing"><img src="images/certs/hiw.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of California, Irvine</p><h3>High-Impact Business Writing</h3><p class="cert-meta"><span>Nov 20, 2026</span><a class="cert-verify" href="https://coursera.org/verify/WP3IW0EF9084" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="People">
+            <button class="cert-thumb" data-full="images/certs/logic.jpg" aria-label="View certificate: Logic and Evidence in Persuasion"><img src="images/certs/logic.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Arizona State University</p><h3>Logic and Evidence in Persuasion</h3><p class="cert-meta"><span>Aug 23, 2026</span><a class="cert-verify" href="https://coursera.org/verify/IKJ6GMUKKDEF" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="People">
+            <button class="cert-thumb" data-full="images/certs/ibm-ct.jpg" aria-label="View certificate: Solving Problems with Creative and Critical Thinking"><img src="images/certs/ibm-ct.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">IBM</p><h3>Solving Problems with Creative and Critical Thinking</h3><p class="cert-meta"><span>Jul 18, 2026</span><a class="cert-verify" href="https://coursera.org/verify/6VFLHGFUTJPM" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Data">
+            <button class="cert-thumb" data-full="images/certs/excel-charts.jpg" aria-label="View certificate: Create Charts and Dashboards Using Microsoft Excel"><img src="images/certs/excel-charts.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Coursera Project Network</p><h3>Create Charts and Dashboards Using Microsoft Excel</h3><p class="cert-meta"><span>Jul 16, 2026</span><a class="cert-verify" href="https://coursera.org/verify/QTHL3D8TMU1O" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Data">
+            <button class="cert-thumb" data-full="images/certs/excel-lookup.jpg" aria-label="View certificate: Lookup, Reference, Math and Text Functions in Excel"><img src="images/certs/excel-lookup.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Coursera Project Network</p><h3>Lookup, Reference, Math and Text Functions in Excel</h3><p class="cert-meta"><span>Jul 16, 2026</span><a class="cert-verify" href="https://coursera.org/verify/MQVT6W3J1JHF" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Data">
+            <button class="cert-thumb" data-full="images/certs/pbi.jpg" aria-label="View certificate: Analysis and Visualization of Data with Power BI"><img src="images/certs/pbi.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Microsoft</p><h3>Analysis and Visualization of Data with Power BI</h3><p class="cert-meta"><span>Aug 29, 2026</span><a class="cert-verify" href="https://coursera.org/verify/LRDNWKVYY62I" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Data">
+            <button class="cert-thumb" data-full="images/certs/python.jpg" aria-label="View certificate: Python Project for Data Science"><img src="images/certs/python.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">IBM</p><h3>Python Project for Data Science</h3><p class="cert-meta"><span>Sep 19, 2026</span><a class="cert-verify" href="https://coursera.org/verify/WT59BHDZUIQS" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Data">
+            <button class="cert-thumb" data-full="images/certs/ai.jpg" aria-label="View certificate: AI For Everyone"><img src="images/certs/ai.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">DeepLearning.AI</p><h3>AI For Everyone</h3><p class="cert-meta"><span>Nov 26, 2026</span><a class="cert-verify" href="https://coursera.org/verify/2BGBXEEWCMMU" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Data">
+            <button class="cert-thumb" data-full="images/certs/pm-genai.jpg" aria-label="View certificate: Product Management and Business Analytics with Gen AI"><img src="images/certs/pm-genai.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">Forevision, at IMT Ghaziabad (15 hours)</p><h3>Product Management and Business Analytics with Gen AI</h3><p class="cert-meta"><span>Jul 23, 2026</span><span class="cert-verify muted">Training certificate</span></p></div>
+          </li>
+          <li class="cert" data-cat="Marketing">
+            <button class="cert-thumb" data-full="images/certs/mk-fund.jpg" aria-label="View certificate: Fundamentals of Marketing Strategy"><img src="images/certs/mk-fund.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of London</p><h3>Fundamentals of Marketing Strategy</h3><p class="cert-meta"><span>Dec 7, 2026</span><a class="cert-verify" href="https://coursera.org/verify/3PJUSX1XX8WU" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Marketing">
+            <button class="cert-thumb" data-full="images/certs/mk-mix.jpg" aria-label="View certificate: Marketing Mix Fundamentals"><img src="images/certs/mk-mix.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">IE Business School</p><h3>Marketing Mix Fundamentals</h3><p class="cert-meta"><span>Dec 7, 2026</span><a class="cert-verify" href="https://coursera.org/verify/0QW456FQM0TU" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Marketing">
+            <button class="cert-thumb" data-full="images/certs/mk-cb.jpg" aria-label="View certificate: Market Research and Consumer Behavior"><img src="images/certs/mk-cb.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">IE Business School</p><h3>Market Research and Consumer Behavior</h3><p class="cert-meta"><span>Dec 8, 2026</span><a class="cert-verify" href="https://coursera.org/verify/B4LEHI1PJSN5" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Marketing">
+            <button class="cert-thumb" data-full="images/certs/mk-pos.jpg" aria-label="View certificate: Positioning: What You Need for a Successful Marketing Strategy"><img src="images/certs/mk-pos.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">IE Business School</p><h3>Positioning: What You Need for a Successful Marketing Strategy</h3><p class="cert-meta"><span>Dec 8, 2026</span><a class="cert-verify" href="https://coursera.org/verify/1UB9ZJHBXA4G" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Marketing">
+            <button class="cert-thumb" data-full="images/certs/mk-cap.jpg" aria-label="View certificate: Marketing Strategy Capstone Project"><img src="images/certs/mk-cap.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">IE Business School</p><h3>Marketing Strategy Capstone Project</h3><p class="cert-meta"><span>Dec 7, 2026</span><a class="cert-verify" href="https://coursera.org/verify/OQ7L5N61CH3A" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Accounting">
+            <button class="cert-thumb" data-full="images/certs/ma-uva.jpg" aria-label="View certificate: Managerial Accounting Fundamentals"><img src="images/certs/ma-uva.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of Virginia, Darden</p><h3>Managerial Accounting Fundamentals</h3><p class="cert-meta"><span>Dec 7, 2026</span><a class="cert-verify" href="https://coursera.org/verify/67G906Z5980P" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+          <li class="cert" data-cat="Accounting">
+            <button class="cert-thumb" data-full="images/certs/ma-uiuc.jpg" aria-label="View certificate: Managerial Accounting: Tools for Facilitating and Guiding Business Decisions"><img src="images/certs/ma-uiuc.jpg" alt="" loading="lazy"></button>
+            <div class="cert-body"><p class="cert-org">University of Illinois Urbana-Champaign</p><h3>Managerial Accounting: Tools for Facilitating and Guiding Business Decisions</h3><p class="cert-meta"><span>Dec 8, 2026</span><a class="cert-verify" href="https://coursera.org/verify/36PFNOJH33H4" target="_blank" rel="noopener">Verify</a></p></div>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 07 BECOMING ===================== -->
+  <section data-shot="Lift" class="chapter becoming dark" id="becoming">
+    <div class="wrap">
+      <p class="kicker mono reveal">07 · The person I am becoming</p>
+      <div class="become-top">
+        <h2 class="big-title reveal">Still learning.<br>Still growing.<br><em>Always moving forward.</em></h2>
+        <figure class="print tilt-r sea-print reveal" data-speed="0.12">
+          <span class="tape"></span>
+          <img src="images/sea.jpg" alt="Harish standing in the sea at sunrise" width="960" height="1280">
+          <figcaption class="note">early mornings never stopped</figcaption>
+        </figure>
+      </div>
 
       <div class="become-grid">
         <div class="become-col">
@@ -558,11 +719,11 @@
     </div>
   </section>
 
-  <!-- ===================== 07 CONNECT ===================== -->
-  <section class="chapter connect" id="connect">
+  <!-- ===================== 08 CONNECT ===================== -->
+  <section data-shot="Match point" class="chapter connect" id="connect">
     <div class="wrap connect-grid">
       <div>
-        <p class="kicker mono reveal">07 · Let's connect</p>
+        <p class="kicker mono reveal">08 · Let's connect</p>
         <h2 class="connect-title reveal">The rally<br><em>continues.</em></h2>
         <p class="connect-text reveal">I'm always happy to talk about sport, operations, people, or anything you're
           building. If something here caught your eye, say hello.</p>

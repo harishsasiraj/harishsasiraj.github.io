@@ -1,6 +1,7 @@
 /* The Long Rally · interactions */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -24,20 +25,55 @@
     });
   });
 
+  /* ---- Split chapter headings into words (mask reveal) ---- */
+  const wordify = h => {
+    let n = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', n++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    };
+    walk(h);
+    h.classList.add('words');
+  };
+  if (!reduce) $$('.chapter h2.reveal').forEach(wordify);
+
+  /* ---- Rackets (used by the match and the hero toy) ---- */
+  const rL = $('.racket-l'), rR = $('.racket-r');
+  function swing(side) {
+    const r = side === 'l' ? rL : rR;
+    if (!r) return;
+    r.classList.add('swing');
+    setTimeout(() => r.classList.remove('swing'), 230);
+  }
+
   /* ---- Curtain then start ---- */
+  let started = false;
   const start = () => {
+    if (started) return; started = true;
     document.body.classList.add('loaded');
     document.body.classList.remove('is-loading');
     setTimeout(() => $$('.split-text').forEach(s => s.classList.add('go')), reduce ? 0 : 450);
+    setTimeout(() => swing('l'), 900);
   };
-  if (reduce || sessionStorage.getItem('seen')) { start(); }
-  else { sessionStorage.setItem('seen', '1'); window.addEventListener('load', () => setTimeout(start, 900)); setTimeout(start, 3000); }
+  if (reduce || sessionStorage.getItem('seen')) start();
+  else { sessionStorage.setItem('seen', '1'); addEventListener('load', () => setTimeout(start, 900)); setTimeout(start, 3000); }
 
   /* ---- Reveal on scroll ---- */
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  $$('.reveal').forEach((el, i) => {
+  $$('.reveal').forEach(el => {
     const sib = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
     if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', Math.min(sib.indexOf(el), 6) * 0.07 + 's');
     io.observe(el);
@@ -59,25 +95,20 @@
   }, { threshold: 0.6 });
   $$('.count').forEach(c => countIO.observe(c));
 
-  /* ---- Nav: scrolled state, hide on scroll down, active link ---- */
-  const nav = $('#nav');
-  let lastY = 0;
+  /* ---- Nav ---- */
+  const nav = $('#nav'), list = $('#navList'), toggle = $('.nav-toggle');
   const links = $$('#navList a[href^="#"]');
-  const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
-  const onScroll = () => {
+  const navTargets = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  let lastY = 0;
+  addEventListener('scroll', () => {
     const y = scrollY;
     nav.classList.toggle('scrolled', y > 40);
-    nav.classList.toggle('hide', y > lastY && y > 500 && !$('#navList').classList.contains('open'));
+    nav.classList.toggle('hide', y > lastY && y > 500 && !list.classList.contains('open'));
     lastY = y;
     let current = null;
-    sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s.id; });
+    navTargets.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s.id; });
     links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
-    moveShuttle();
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-
-  /* ---- Mobile menu ---- */
-  const toggle = $('.nav-toggle'), list = $('#navList');
+  }, { passive: true });
   toggle.addEventListener('click', () => {
     const open = list.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open);
@@ -85,23 +116,93 @@
   });
   links.forEach(a => a.addEventListener('click', () => { list.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }));
 
-  /* ---- Rally progress shuttle ---- */
-  const path = $('#rallyPath'), shuttle = $('.rally-shuttle'), rally = $('.rally');
-  function moveShuttle() {
-    if (!path || !rally.offsetParent) return;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = Math.max(0, Math.min(1, scrollY / max));
-    const len = path.getTotalLength(), pt = path.getPointAtLength(len * p);
-    const box = rally.getBoundingClientRect();
-    shuttle.style.left = (pt.x / 40) * box.width + 'px';
-    shuttle.style.top = (pt.y / 1000) * box.height + 'px';
-    shuttle.style.rotate = (180 + Math.sin(p * Math.PI * 4) * 25) + 'deg';
+  /* =========================================================
+     THE MATCH
+     Each section is one shot. As you scroll through a section
+     the shuttle flies from one racket to the other.
+     ========================================================= */
+  const shotSections = $$('[data-shot]');
+  const shuttle = $('.match-shuttle'), trail = $('#trail'), call = $('.shot-call');
+  const matchEl = $('.match'), card = $('.scorecard'), scMe = $('#scMe'), scShot = $('#scShot'), gameOver = $('.game-over');
+  // y0: start height, y1: end height, h: arc height (fractions of the viewport)
+  const profiles = {
+    'Serve':       { y0: .70, y1: .46, h: .26 },
+    'Clear':       { y0: .58, y1: .52, h: .42 },
+    'Drop shot':   { y0: .30, y1: .74, h: .16 },
+    'Smash':       { y0: .18, y1: .84, h: .02 },
+    'Net play':    { y0: .56, y1: .58, h: .10 },
+    'Drive':       { y0: .48, y1: .50, h: .04 },
+    'Lift':        { y0: .78, y1: .34, h: .34 },
+    'Match point': { y0: .22, y1: .82, h: .03 }
+  };
+  let curShot = -1, points = 0, gameShown = false;
+  const pos = { x: 0, y: 0, a: 0, init: false };
+  const hist = [];
+
+  function target() {
+    const focus = innerHeight * 0.55;
+    let i = 0;
+    shotSections.forEach((s, k) => { if (s.getBoundingClientRect().top <= focus) i = k; });
+    const r = shotSections[i].getBoundingClientRect();
+    const t = Math.max(0, Math.min(1, (focus - r.top) / r.height));
+    const p = profiles[shotSections[i].dataset.shot] || profiles.Drive;
+    const W = innerWidth, H = innerHeight, m = W < 760 ? 0.08 : 0.055;
+    const xA = W * m, xB = W * (1 - m);
+    const ltr = i % 2 === 0;
+    const at = tt => ({
+      x: ltr ? xA + (xB - xA) * tt : xB - (xB - xA) * tt,
+      y: H * (p.y0 + (p.y1 - p.y0) * tt - p.h * 4 * tt * (1 - tt))
+    });
+    const a = at(t), b = at(Math.min(1, t + 0.01)), c = at(Math.max(0, t - 0.01));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI - 90;
+    return { i, t, x: a.x, y: a.y, ang, ltr };
   }
-  moveShuttle();
+  function onShot(i, ltr) {
+    swing(ltr ? 'l' : 'r');
+    const name = shotSections[i].dataset.shot;
+    scShot.textContent = name;
+    if (i > 0) { call.textContent = name + (i === shotSections.length - 1 ? '' : '!'); call.classList.remove('show'); void call.offsetWidth; call.classList.add('show'); }
+    if (i > points) { points = i; scMe.textContent = String(points).padStart(2, '0'); scMe.classList.remove('bump'); void scMe.offsetWidth; scMe.classList.add('bump'); }
+  }
+  function gameDone() {
+    if (gameShown) return; gameShown = true;
+    points = shotSections.length; scMe.textContent = String(points).padStart(2, '0');
+    gameOver.classList.add('show');
+    for (let k = 0; k < 26; k++) {
+      const s = document.createElement('span');
+      s.className = 'confetti shuttle-icon';
+      s.style.left = Math.random() * 100 + 'vw';
+      document.body.appendChild(s);
+      s.animate([
+        { transform: `translateY(0) rotate(${Math.random() * 360}deg)` },
+        { transform: `translate(${(Math.random() - .5) * 200}px, ${innerHeight + 80}px) rotate(${Math.random() * 720}deg)` }
+      ], { duration: 1800 + Math.random() * 1400, delay: Math.random() * 400, easing: 'cubic-bezier(.3,.1,.6,1)' }).onfinish = () => s.remove();
+    }
+    setTimeout(() => gameOver.classList.remove('show'), 2200);
+  }
+  function frame() {
+    const tg = target();
+    if (!pos.init) Object.assign(pos, { x: tg.x, y: tg.y, a: tg.ang, init: true });
+    pos.x += (tg.x - pos.x) * 0.16;
+    pos.y += (tg.y - pos.y) * 0.16;
+    let da = tg.ang - pos.a; da = ((da + 540) % 360) - 180; pos.a += da * 0.2;
+    shuttle.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${pos.a}deg)`;
+    call.style.left = pos.x + 'px'; call.style.top = pos.y + 'px';
+    hist.push([(pos.x / innerWidth * 100).toFixed(2), (pos.y / innerHeight * 100).toFixed(2)]);
+    if (hist.length > 26) hist.shift();
+    trail.setAttribute('points', hist.map(p => p.join(',')).join(' '));
+    if (tg.i !== curShot) { curShot = tg.i; onShot(tg.i, tg.ltr); }
+    card.classList.toggle('on', scrollY > innerHeight * 0.5);
+    matchEl.classList.toggle('on-dark', shotSections[tg.i].classList.contains('dark'));
+    if (tg.i === shotSections.length - 1 && (tg.t > 0.55 || scrollY + innerHeight >= document.documentElement.scrollHeight - 4)) gameDone();
+    requestAnimationFrame(frame);
+  }
+  if (!reduce && shuttle) requestAnimationFrame(frame);
+  else if ($('.match')) $('.match').style.display = 'none';
 
   /* ---- Hero parallax ---- */
   const hv = $('#heroVisual');
-  if (hv && !reduce && matchMedia('(pointer: fine)').matches) {
+  if (hv && !reduce && fine) {
     const layers = $$('[data-depth]', hv);
     hv.parentElement.addEventListener('mousemove', e => {
       const r = hv.getBoundingClientRect();
@@ -111,8 +212,18 @@
     });
   }
 
-  /* ---- Magnetic buttons ---- */
-  if (!reduce && matchMedia('(pointer: fine)').matches) {
+  /* ---- Scroll parallax for [data-speed] ---- */
+  const speedEls = $$('[data-speed]');
+  if (!reduce && speedEls.length) {
+    const par = () => speedEls.forEach(el => {
+      const r = el.getBoundingClientRect();
+      el.style.translate = `0 ${-(r.top + r.height / 2 - innerHeight / 2) * +el.dataset.speed}px`;
+    });
+    addEventListener('scroll', par, { passive: true }); par();
+  }
+
+  /* ---- Magnetic buttons + tilt cards ---- */
+  if (!reduce && fine) {
     $$('.magnetic').forEach(b => {
       b.addEventListener('mousemove', e => {
         const r = b.getBoundingClientRect();
@@ -120,16 +231,24 @@
       });
       b.addEventListener('mouseleave', () => { b.style.transform = ''; });
     });
+    $$('.interest, .card').forEach(c => {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+      });
+      c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+    });
   }
 
-  /* ---- Shuttle toy: hit it ---- */
+  /* ---- Hero shuttle toy ---- */
   const toy = $('.shuttle-toy'), countEl = $('.rally-count');
   let hits = 0;
-  const lines = ['nice shot', 'rally: 2', 'rally: 3. keep going', 'rally: 4', 'rally: 5. consistency', 'rally: 6', 'rally: 7. discipline', 'okay, you win', 'still here? scroll down'];
+  const lines = ['nice shot', 'rally: 2', 'rally: 3. keep going', 'rally: 4', 'rally: 5. consistency', 'rally: 6', 'rally: 7. discipline', 'okay, you win', 'now scroll. the match is on'];
   toy && toy.addEventListener('click', () => {
     const r = toy.getBoundingClientRect();
     const s = document.createElement('span');
-    s.className = 'flying shuttle-icon';
+    s.className = 'confetti shuttle-icon';
     s.style.left = r.left + 12 + 'px'; s.style.top = r.top + 12 + 'px';
     document.body.appendChild(s);
     const dx = -(innerWidth * (0.3 + Math.random() * 0.4)), peak = -(160 + Math.random() * 140);
@@ -140,6 +259,7 @@
         { transform: `translate(${dx}px, 60px) rotate(330deg)`, opacity: 0 }
       ], { duration: 1100, easing: 'cubic-bezier(.3,.6,.4,1)' }).onfinish = () => s.remove();
     } else s.remove();
+    swing('r');
     countEl.textContent = lines[Math.min(hits++, lines.length - 1)];
   });
 
@@ -162,7 +282,7 @@
     });
   });
 
-  /* ---- Moments reel: drag to scroll + lightbox ---- */
+  /* ---- Moments reel: drag to scroll ---- */
   const reel = $('#reel');
   if (reel) {
     let down = false, sx = 0, sl = 0, moved = 0;
@@ -171,36 +291,44 @@
     reel.addEventListener('pointermove', e => { if (!down) return; moved = Math.abs(e.clientX - sx); reel.scrollLeft = sl - (e.clientX - sx); });
     reel.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
+
+  /* ---- Lightbox (photos and certificates) ---- */
   const lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('.lb-cap', lb);
   let lastFocus = null;
-  $$('.frame-btn').forEach(b => b.addEventListener('click', () => {
-    lastFocus = b;
-    lbImg.src = b.dataset.full; lbImg.alt = $('img', b).alt;
-    lbCap.textContent = b.parentElement.querySelector('figcaption').textContent.replace(/^\d+\s*/, '');
+  const openLb = (src, alt, cap, from) => {
+    lastFocus = from; lbImg.src = src; lbImg.alt = alt; lbCap.textContent = cap;
     lb.hidden = false; $('.lb-close', lb).focus();
+  };
+  $$('.frame-btn').forEach(b => b.addEventListener('click', () =>
+    openLb(b.dataset.full, $('img', b).alt, b.parentElement.querySelector('figcaption').textContent.replace(/^\d+\s*/, ''), b)));
+  $$('.cert-thumb').forEach(b => b.addEventListener('click', () => {
+    const c = b.closest('.cert');
+    openLb(b.dataset.full, 'Certificate: ' + $('h3', c).textContent, $('h3', c).textContent + ' · ' + $('.cert-org', c).textContent, b);
   }));
   const closeLb = () => { lb.hidden = true; lastFocus && lastFocus.focus(); };
   $('.lb-close', lb).addEventListener('click', closeLb);
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
 
-  /* ---- Values: keep one open at a time ---- */
+  /* ---- Values: one open at a time ---- */
   const vals = $$('.value');
   vals.forEach(v => v.addEventListener('toggle', () => { if (v.open) vals.forEach(o => { if (o !== v) o.open = false; }); }));
 
-  /* ---- Experience cards: tap / Enter to flip, filters ---- */
+  /* ---- Experience cards and filters ---- */
   $$('.card').forEach(c => {
     c.addEventListener('click', () => c.classList.toggle('flipped'));
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flipped'); } });
   });
-  $$('.filter button').forEach(b => b.addEventListener('click', () => {
-    $$('.filter button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+  const pop = el => { if (!reduce) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' }); };
+  $$('.filter:not(.cert-filter) button').forEach(b => b.addEventListener('click', () => {
+    $$('.filter:not(.cert-filter) button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
     const f = b.dataset.filter;
-    $$('.card').forEach(c => {
-      const show = f === 'all' || c.dataset.type.split(' ').includes(f);
-      c.classList.toggle('out', !show);
-      if (show && !reduce) c.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' });
-    });
+    $$('.card').forEach(c => { const show = f === 'all' || c.dataset.type.split(' ').includes(f); c.classList.toggle('out', !show); if (show) pop(c); });
+  }));
+  $$('.cert-filter button').forEach(b => b.addEventListener('click', () => {
+    $$('.cert-filter button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+    const f = b.dataset.cert;
+    $$('.cert').forEach(c => { const show = f === 'all' || c.dataset.cat === f; c.classList.toggle('out', !show); if (show) pop(c); });
   }));
 
   /* ---- Interests: tap to open on touch ---- */
@@ -216,6 +344,5 @@
       .catch(() => showToast(em));
   });
 
-  /* ---- Small hello in the console ---- */
   console.log('%cHarish Rajasekaran', 'font: italic 20px Georgia; color:#CB4B2F', '\nYou opened the console. Curious. I like that. Say hello: dcp26harishrajasekaran@imt.ac.in');
 })();
