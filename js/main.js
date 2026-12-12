@@ -393,23 +393,38 @@
     const f = b.dataset.filter;
     $$('.card').forEach(c => { const show = f === 'all' || c.dataset.type.split(' ').includes(f); c.classList.toggle('out', !show); if (show) pop(c); });
   }));
-  const certList = $('.certs'), certMore = $('#certMore');
-  $$('.cert-filter button').forEach(b => b.addEventListener('click', () => {
-    $$('.cert-filter button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
-    const f = b.dataset.cert;
-    // a category shows all its certificates; "All" goes back to the short list unless expanded
-    if (f !== 'all') certList.classList.add('all');
-    else certList.classList.toggle('all', certMore.getAttribute('aria-expanded') === 'true');
-    certMore.parentElement.hidden = f !== 'all';
+  const certList = $('.certs'), certMore = $('#certMore'), certFilter = $('.cert-filter');
+  const certBtns = $$('.cert-filter button');
+  const showCat = f => {
+    certBtns.forEach(x => { x.classList.toggle('is-on', x.dataset.cert === f); x.setAttribute('aria-pressed', x.dataset.cert === f); });
     $$('.cert').forEach(c => { const show = f === 'all' || c.dataset.cat === f; c.classList.toggle('out', !show); if (show) pop(c); });
-  }));
+  };
+  certBtns.forEach(b => b.addEventListener('click', () => showCat(b.dataset.cert)));
   certMore && certMore.addEventListener('click', () => {
     const open = certMore.getAttribute('aria-expanded') !== 'true';
     certMore.setAttribute('aria-expanded', open);
     certList.classList.toggle('all', open);
+    certFilter.hidden = !open;
+    if (!open) showCat('all');
     certMore.textContent = open ? 'Show fewer' : 'See all 27 certificates';
     if (!open) $('#training').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
+
+  /* ---- Departure board: letters shuffle in when seen ---- */
+  const flaps = $$('.flap');
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const flapIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    flapIO.unobserve(e.target);
+    const el = e.target, final = el.dataset.text;
+    if (reduce) return;
+    let f = 0;
+    const iv = setInterval(() => {
+      el.textContent = [...final].map((c, k) => (c === ' ' || k < f / 2) ? c : chars[Math.floor(Math.random() * 26)]).join('');
+      if (++f > final.length * 2 + 4) { clearInterval(iv); el.textContent = final; }
+    }, 55);
+  }), { threshold: 0.6 });
+  flaps.forEach(f => flapIO.observe(f));
 
   /* ---- Interests: tap to open on touch ---- */
   $$('.interest').forEach(i => i.addEventListener('click', () => i.classList.toggle('open')));
