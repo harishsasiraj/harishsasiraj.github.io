@@ -132,7 +132,18 @@
     </div>
 
     <!-- Scoreboard -->
-    <div class="scoreboard reveal" aria-label="Past, present and next">
+    <div class="scoreboard court reveal" aria-label="Past, present and next">
+      <svg class="court-lines" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+        <rect class="cl-out" x="0.5" y="0.5" width="399" height="99" pathLength="1"/>
+        <line x1="0.5" y1="5" x2="399.5" y2="5" pathLength="1"/><line x1="0.5" y1="95" x2="399.5" y2="95" pathLength="1"/>
+        <line x1="4" y1="0.5" x2="4" y2="99.5" pathLength="1"/><line x1="396" y1="0.5" x2="396" y2="99.5" pathLength="1"/>
+        <line x1="100" y1="0.5" x2="100" y2="99.5" pathLength="1"/><line x1="300" y1="0.5" x2="300" y2="99.5" pathLength="1"/>
+      </svg>
+      <span class="court-net" aria-hidden="true"><i></i></span>
+      <span class="court-side court-side-l note" aria-hidden="true">my side of the court</span>
+      <span class="court-side court-side-r note" aria-hidden="true">where the next shot lands</span>
+      <span class="court-shuttle shuttle-icon" aria-hidden="true"></span>
+      <span class="court-landing" aria-hidden="true"></span>
       <div class="score"><span class="score-tag mono">Past · On court</span><span class="score-num"><em>Top</em> <span class="count" data-to="20">20</span></span><span class="score-label mono">State ranking, badminton</span></div>
       <div class="score"><span class="score-tag mono">Past · On court</span><span class="score-num"><span class="count" data-to="3">3</span> <em>yrs</em></span><span class="score-label mono">Competing seriously, 2023 to 2026</span></div>
       <div class="score score-now"><span class="score-tag mono"><i class="live-dot"></i>Now</span><span class="score-num">MBA <em>2026 to 2028</em></span><span class="score-label mono">PGDM Dual Country Programme, IMT Ghaziabad</span></div>
@@ -146,12 +157,20 @@
     <a href="#journey" class="scroll-cue mono" aria-label="Scroll to my journey"><span>Scroll</span><span class="cue-line"></span></a>
   </section>
 
-  <!-- Marquee -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Discipline in action</span><i>/</i><span>Curiosity in thought</span><i>/</i><span>Growth through experience</span><i>/</i><span>From competition to management</span><i>/</i><span>Always evolving</span><i>/</i>
-      <span>Discipline in action</span><i>/</i><span>Curiosity in thought</span><i>/</i><span>Growth through experience</span><i>/</i><span>From competition to management</span><i>/</i><span>Always evolving</span><i>/</i>
+  <!-- The net: values on the tape, a shuttle clears it -->
+  <div class="netband" aria-label="Discipline in action. Curiosity in thought. Growth through experience. From competition to management. Always evolving.">
+    <span class="net-post net-post-l" aria-hidden="true"></span>
+    <span class="net-post net-post-r" aria-hidden="true"></span>
+    <div class="net-tape" aria-hidden="true">
+      <span>Discipline in action</span>
+      <span>Curiosity in thought</span>
+      <span>Growth through experience</span>
+      <span class="net-extra">From competition to management</span>
+      <span class="net-extra">Always evolving</span>
     </div>
+    <div class="net-mesh" aria-hidden="true"></div>
+    <span class="net-shuttle shuttle-icon" aria-hidden="true"></span>
+    <p class="net-note note" aria-hidden="true">over the net, every single time.</p>
   </div>
 
   <!-- ===================== 02 JOURNEY ===================== -->

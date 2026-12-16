@@ -636,3 +636,90 @@ section[id], main#top { scroll-margin-top: 70px; }
 
 /* Rackets follow the shuttle's height (v9) */
 .racket { top: 0; margin-top: 0; will-change: translate, transform; }
+
+/* =========================================================
+   v10: COURT SCOREBOARD + NET DIVIDER
+   ========================================================= */
+/* Court: the four tiles sit inside a top-down badminton court */
+.court { border: 0; background: rgba(251,248,242,.55); margin-top: 2.2rem; isolation: isolate; }
+.court .score { border: 0; padding: 1.4rem 1.6rem 1.3rem; position: relative; z-index: 2; background: transparent; }
+.court .score { padding-left: 2rem; padding-right: 1.4rem; }
+.court .score-next { background: var(--navy); margin: 9px 12px 9px 0; }
+.court-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
+.court-lines rect, .court-lines line { fill: none; stroke: var(--ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .28;
+  }
+.court-lines .cl-out { stroke-width: 1.6; opacity: .7; }
+.court-lines { clip-path: inset(0 100% 0 0); transition: clip-path 1.5s var(--ease); }
+.court.in .court-lines { clip-path: inset(0 0 0 0); }
+/* Net down the middle of the court */
+.court-net { position: absolute; left: 50%; top: -14px; bottom: -14px; width: 10px; margin-left: -5px; z-index: 3;
+  transform: scaleY(0); transform-origin: 50% 100%; transition: transform .9s var(--ease) .5s; }
+.court-net::before, .court-net::after { content: ""; position: absolute; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--ink); }
+.court-net::before { top: -4px; } .court-net::after { bottom: -4px; }
+.court-net i { position: absolute; inset: 0; border-left: 3px solid var(--ivory); box-shadow: -1px 0 0 var(--ink);
+  background: repeating-linear-gradient(0deg, rgba(24,24,27,.35) 0 1px, transparent 1px 5px), repeating-linear-gradient(90deg, rgba(24,24,27,.35) 0 1px, transparent 1px 5px); }
+.court.in .court-net { transform: scaleY(1); }
+.court-side { position: absolute; top: -1.9rem; font-size: 1.15rem; color: var(--muted); z-index: 3; opacity: 0; transition: opacity .6s 1.2s; }
+.court-side-l { left: 1.2rem; } .court-side-r { right: 1.2rem; color: var(--accent); }
+.court.in .court-side { opacity: 1; }
+/* The rally shot: from my back court, over the net, into DXB */
+.court-shuttle { position: absolute; left: 0; top: 0; width: 22px; height: 22px; z-index: 4; opacity: 0; pointer-events: none; }
+.court-landing { position: absolute; z-index: 3; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+.court-landing.hit { animation: landing 1.1s var(--ease) forwards; }
+@keyframes landing { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+.court .score { transition: transform .35s var(--ease); }
+.court .score:hover { transform: translateY(-3px); }
+
+@media (max-width: 980px) {
+  .court .score { border: 0 !important; }
+  .court .score-next { margin: 0 6px 6px 0; }
+  .court-lines { display: none; }
+  .court { outline: 1.4px solid rgba(24,24,27,.55); outline-offset: -1px; }
+  .court-net { position: relative; left: auto; top: auto; bottom: auto; grid-column: 1 / -1; order: 2; width: auto; height: 10px; margin: 4px -1px; transform: scaleX(0); transform-origin: 0 50%; }
+  .court .score { order: 1; }
+  .court .score-now, .court .score-next { order: 3; }
+  .court .score-next { margin: 6px 6px 6px 0; }
+  .court .score-now .score-num { flex-wrap: wrap; }
+  .score-next .flight { gap: .25rem; }
+  .score-next .flight-path { width: 26px; }
+  .score-next .score-num { font-size: 2.2rem; }
+  .court-net::before { top: 50%; left: -4px; margin: -4px 0 0; } .court-net::after { top: 50%; left: auto; right: -4px; bottom: auto; margin: -4px 0 0; }
+  .court-net i { border-left: 0; border-top: 3px solid var(--ivory); box-shadow: 0 -1px 0 var(--ink); }
+  .court.in .court-net { transform: scaleX(1); }
+  .court-side-r { display: none; }
+  .court .score:nth-child(1 of .score) { padding-left: 1.2rem; }
+}
+
+/* Net divider (replaces the scrolling ticker) */
+.marquee { display: none; }
+.netband { position: relative; background: var(--navy); color: var(--ivory); padding: 2.2rem clamp(2rem, 5vw, 4rem) 2.6rem; overflow: hidden; }
+.net-post { position: absolute; top: 1.6rem; bottom: 1.2rem; width: 8px; border-radius: 4px; background: linear-gradient(90deg, #3a4257, #5b6479 50%, #2a3144); }
+.net-post-l { left: clamp(.8rem, 2vw, 1.6rem); } .net-post-r { right: clamp(.8rem, 2vw, 1.6rem); }
+.net-tape { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1.2rem; align-items: center;
+  background: var(--ivory); color: var(--ink); padding: .55rem 1.4rem; box-shadow: 0 3px 0 rgba(0,0,0,.25);
+  font: 300 italic clamp(1rem, 1.7vw, 1.45rem) var(--serif); white-space: nowrap; transform-origin: 50% 0; }
+.net-tape span { opacity: .28; transition: opacity .5s, color .5s; position: relative; }
+.net-tape span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.net-tape span.lit { opacity: 1; }
+.net-tape span.lit::after { transform: scaleX(1); }
+.net-tape span:hover { color: var(--accent); }
+.net-mesh { position: relative; z-index: 1; height: 54px; margin: 0 .4rem; transform-origin: 50% 0;
+  background: repeating-linear-gradient(0deg, rgba(246,241,232,.16) 0 1px, transparent 1px 9px), repeating-linear-gradient(90deg, rgba(246,241,232,.16) 0 1px, transparent 1px 9px);
+  -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+.netband.ripple .net-mesh { animation: netwave .9s var(--ease); }
+.netband.ripple .net-tape { animation: tapewave .9s var(--ease); }
+@keyframes netwave { 0% { transform: none; } 25% { transform: translateY(5px) skewX(-2deg); } 55% { transform: translateY(-2px) skewX(1deg); } 100% { transform: none; } }
+@keyframes tapewave { 0% { transform: none; } 25% { transform: translateY(3px); } 55% { transform: translateY(-1px); } 100% { transform: none; } }
+.net-shuttle { position: absolute; left: 0; top: 0; width: 26px; height: 26px; z-index: 3; opacity: 0; pointer-events: none; }
+.net-note { position: absolute; left: clamp(2.4rem, 5vw, 4.4rem); bottom: .6rem; margin: 0; color: #E9906F; font-size: 1.1rem; opacity: 0; transition: opacity .6s; z-index: 2; }
+.netband.done .net-note { opacity: 1; }
+@media (max-width: 760px) {
+  .net-extra { display: none; }
+  .net-tape { padding: .45rem .7rem; font-size: .95rem; gap: .15rem 1rem; flex-wrap: wrap; justify-content: center; white-space: normal; }
+  .net-note { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .court-lines rect, .court-lines line { stroke-dashoffset: 0; transition: none; }
+  .court-net { transform: none; transition: none; } .court-side { opacity: 1; }
+  .net-tape span { opacity: 1; }
+}

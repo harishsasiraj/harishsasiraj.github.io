@@ -470,3 +470,77 @@
   });
   upd();
 })();
+
+/* v10: court scoreboard rally + net divider */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function arcFrames(x0, y0, x1, y1, h, rot0, rot1) {
+    var f = [];
+    for (var k = 0; k <= 12; k++) {
+      var t = k / 12, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t - h * 4 * t * (1 - t);
+      f.push({ transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + (rot0 + (rot1 - rot0) * t) + 'deg)', opacity: k === 0 ? 0 : (k === 12 ? 0 : 1), offset: t });
+    }
+    return f;
+  }
+
+  /* Court: draw the lines, raise the net, then play one shot from my back court into DXB */
+  var court = document.querySelector('.court');
+  if (court) {
+    var played = false;
+    var playShot = function () {
+      var sh = court.querySelector('.court-shuttle'), land = court.querySelector('.court-landing');
+      var nx = court.querySelector('.score-next'), first = court.querySelector('.score');
+      if (!sh || !nx || reduce) return;
+      var cr = court.getBoundingClientRect(), a = first.getBoundingClientRect(), b = nx.getBoundingClientRect();
+      var x0 = a.left - cr.left + 24, y0 = a.bottom - cr.top - 30;
+      var x1 = b.left - cr.left + b.width * 0.62, y1 = b.top - cr.top + b.height * 0.55;
+      var anim = sh.animate(arcFrames(x0, y0, x1, y1, cr.height * 0.9 + 40, 60, 150), { duration: 1500, easing: 'cubic-bezier(.35,.1,.45,1)' });
+      anim.onfinish = function () {
+        land.style.left = x1 + 11 + 'px'; land.style.top = y1 + 11 + 'px';
+        land.classList.remove('hit'); void land.offsetWidth; land.classList.add('hit');
+      };
+    };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        court.classList.add('in');
+        if (!played) { played = true; setTimeout(playShot, 1500); }
+      });
+    }, { threshold: 0.5 });
+    io.observe(court);
+    court.addEventListener('click', function (e) { if (!e.target.closest('a')) playShot(); });
+  }
+
+  /* Net: a shuttle clears the tape and lights each value as it passes, then the net ripples */
+  var band = document.querySelector('.netband');
+  if (band) {
+    var spans = [].slice.call(band.querySelectorAll('.net-tape span'));
+    var busy = false;
+    var rally = function () {
+      if (busy) return;
+      var vis = spans.filter(function (s) { return s.offsetParent !== null; });
+      if (reduce) { vis.forEach(function (s) { s.classList.add('lit'); }); band.classList.add('done'); return; }
+      busy = true;
+      spans.forEach(function (s) { s.classList.remove('lit'); });
+      band.classList.remove('done');
+      var br = band.getBoundingClientRect(), tape = band.querySelector('.net-tape').getBoundingClientRect();
+      var W = br.width, D = 2400, yTape = tape.top - br.top;
+      var sh = band.querySelector('.net-shuttle');
+      sh.animate(arcFrames(-30, yTape + 10, W + 10, yTape + 30, Math.max(24, yTape + 4), 70, 120), { duration: D, easing: 'linear' });
+      vis.forEach(function (s) {
+        var r = s.getBoundingClientRect(), f = (r.left + r.width / 2 - br.left + 30) / (W + 40);
+        setTimeout(function () { s.classList.add('lit'); }, D * f);
+      });
+      setTimeout(function () {
+        band.classList.remove('ripple'); void band.offsetWidth; band.classList.add('ripple', 'done');
+        busy = false;
+      }, D * 0.9);
+    };
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) rally(); });
+    }, { threshold: 0.6 }).observe(band);
+    spans.forEach(function (s) {
+      s.addEventListener('mouseenter', function () { band.classList.remove('ripple'); void band.offsetWidth; band.classList.add('ripple'); });
+    });
+  }
+})();
