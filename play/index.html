@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HRTV · Harish Rajasekaran, live at night</title>
+  <meta name="description" content="HRTV, the night sports channel of Harish Rajasekaran. Tune in: from competing to managing.">
+  <meta property="og:title" content="HRTV · Harish Rajasekaran, live at night">
+  <meta property="og:description" content="Tune in. Nine channels. One player. From competing to managing.">
+  <meta property="og:image" content="https://harishsasiraj.github.io/images/hero.jpg">
+  <meta name="theme-color" content="#08080B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='42' rx='8' fill='%2318181B' stroke='%23CB4B2F' stroke-width='4'/%3E%3Cpath d='M22 4l10 10 10-10' stroke='%23FAFAFA' stroke-width='3' fill='none'/%3E%3Ccircle cx='32' cy='35' r='7' fill='%23CB4B2F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=VT323&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hrtv.css">
+</head>
+<body class="off">
+
+<!-- Room glow behind the TV -->
+<div class="room" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span></div>
+
+<!-- Top bar -->
+<header class="top">
+  <a class="brand" href="#ch1" data-ch="1"><span class="brand-hr">HR</span><span class="brand-tv">TV</span><i class="brand-dot"></i><span class="brand-sub">NIGHT SPORTS CHANNEL</span></a>
+  <div class="top-right">
+    <span class="top-clock" id="clock" aria-label="Local time">22:30</span>
+    <button class="chip" id="soundBtn" aria-pressed="false">SOUND OFF</button>
+    <a class="chip" href="../cv/Harish_Rajasekaran_CV.pdf" download>CV ↓</a>
+    <a class="chip chip-ghost" href="../">CLASSIC EDITION</a>
+  </div>
+</header>
+
+<main class="stage">
+  <!-- ======================= THE TV ======================= -->
+  <div class="tv" id="tv">
+    <span class="antenna a-l" aria-hidden="true"></span><span class="antenna a-r" aria-hidden="true"></span>
+    <div class="tv-body">
+      <div class="screen" id="screen">
+
+        <!-- Power off / on overlay -->
+        <div class="power" id="power">
+          <div class="power-inner">
+            <p class="power-k">HRTV · CHANNEL 01</p>
+            <h1 class="power-title"><span class="glitch" data-text="HARISH">HARISH</span> <span class="glitch accent" data-text="RAJASEKARAN">RAJASEKARAN</span></h1>
+            <p class="power-sub">TONIGHT: FROM COMPETING TO MANAGING</p>
+            <button class="power-btn" id="powerBtn"><span class="pw-icon" aria-hidden="true"></span> TURN ON</button>
+            <p class="power-hint">OR PRESS ENTER</p>
+          </div>
+        </div>
+
+        <!-- Static noise for channel changes -->
+        <canvas class="noise" id="noise" aria-hidden="true"></canvas>
+        <div class="roll" aria-hidden="true"></div>
+
+        <!-- On screen display -->
+        <div class="osd" aria-hidden="true"><span class="osd-ch" id="osdCh">CH 01</span><span class="osd-name" id="osdName">PLAYER PROFILE</span></div>
+        <div class="bug" aria-hidden="true"><span class="bug-live"><i></i>LIVE</span><span class="bug-logo">HR<b>TV</b></span></div>
+
+        <!-- ================= CHANNELS ================= -->
+        <div class="channels" id="channels">
+
+          <!-- CH 1 · PLAYER PROFILE -->
+          <section class="ch ch-profile is-on" id="ch1" data-name="PLAYER PROFILE" aria-label="Channel 1, player profile">
+            <div class="prof">
+              <figure class="prof-photo anim" style="--d:0">
+                <img src="../images/hero.jpg" alt="Harish Rajasekaran in a suit at IMT Ghaziabad" width="900" height="1200">
+                <span class="cam-tag">CAM 1 · STUDIO</span>
+              </figure>
+              <div class="prof-main">
+                <p class="kicker anim" style="--d:0">TONIGHT'S FEATURE</p>
+                <h2 class="prof-name anim" style="--d:1"><span class="glitch" data-text="HARISH">HARISH</span><span class="glitch accent" data-text="RAJASEKARAN">RAJASEKARAN</span></h2>
+                <p class="prof-tag anim" style="--d:2"><b>Discipline</b> in action. <b>Curiosity</b> in thought. <b>Growth</b> through experience.</p>
+                <p class="prof-intro anim" style="--d:3">I've spent most of my life on a badminton court. I studied the business of sport, competed seriously for three years, coached, and worked behind the scenes in cricket analysis and sports science. Now I'm at IMT Ghaziabad, learning to bring the same discipline into management.</p>
+                <div class="stats anim" style="--d:4">
+                  <div class="st"><span>STATE RANKING</span><b><em>TOP</em> <i class="num" data-to="20">20</i></b></div>
+                  <div class="st"><span>COMPETED</span><b><i class="num" data-to="3">3</i> <em>YRS</em></b></div>
+                  <div class="st"><span>NOW</span><b>MBA <em>26-28</em></b></div>
+                  <div class="st st-next"><span>NEXT</span><b>GZB <i class="plane" aria-hidden="true">✈</i> DXB</b></div>
+                </div>
+                <div class="btns anim" style="--d:5">
+                  <button class="btn btn-a" data-go="2">▶ WATCH THE JOURNEY</button>
+                  <a class="btn" href="../cv/Harish_Rajasekaran_CV.pdf" download>DOWNLOAD CV</a>
+                  <button class="btn" data-go="9">PRESS ROOM</button>
+                </div>
+              </div>
+              <figure class="prof-cam anim" style="--d:2">
+                <img src="../images/on-court.jpg" alt="Harish focused between points" width="1368" height="912">
+                <span class="cam-tag cam-red">CAM 2 · ON COURT</span>
+                <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="cam-note">same player. different court.</p>
+              </figure>
+            </div>
+          </section>
+
+          <!-- CH 2 · THE JOURNEY -->
+          <section class="ch" id="ch2" data-name="THE JOURNEY" aria-label="Channel 2, the journey series">
+            <header class="ch-head">
+              <p class="kicker">ORIGINAL SERIES · 5 EPISODES</p>
+              <h2 class="ch-title">From competing <em>to managing.</em></h2>
+            </header>
+            <div class="rail" data-rail>
+              <article class="ep card">
+                <div class="ep-img"><img src="../images/school-trophy.jpg" alt="Carrying the school sports championship trophy" loading="lazy"><span class="ep-no">EP 01</span></div>
+                <p class="ep-meta">UNTIL 2020 · DAV PUBLIC SCHOOL, CHENNAI</p>
+                <h3>The captain</h3>
+                <p>Cricket captain, then school sports captain. I led the team to zonal and cluster championships, and was the link between the sports teachers and the school management. I also ran the 400m. Nobody enjoys the last hundred metres. You learn to finish anyway.</p>
+                <p class="kept"><b>WHAT I KEPT</b> Leading is mostly showing up first and staying last.</p>
+              </article>
+              <article class="ep card">
+                <div class="ep-img"><img src="../images/convocation-medal.jpg" alt="Receiving the batch topper medal at IISM" loading="lazy"><span class="ep-no">EP 02</span></div>
+                <p class="ep-meta">2020 TO 2023 · IISM, MUMBAI</p>
+                <h3>The student of sport</h3>
+                <p>A Bachelor of Sports Management, graduating as batch topper. For the first time I saw everything behind a match. In 2021 I was student lead for the singles event at the Speedprint Open, and in 2023 I assisted strength and conditioning sessions at Sports Dynamix.</p>
+                <p class="kept"><b>WHAT I KEPT</b> A smooth event looks effortless only because someone handled the details.</p>
+              </article>
+              <article class="ep card">
+                <div class="ep-img"><img src="../images/trophy-chennai.jpg" alt="Holding a winner's trophy at a badminton tournament in Chennai" loading="lazy"><span class="ep-no">EP 03</span></div>
+                <p class="ep-meta">2023 TO 2026 · COMPETITIVE BADMINTON</p>
+                <h3>The competitor</h3>
+                <p>Three serious years. I won district and state level tournaments, broke into the Top 20 of the state rankings, and stepped onto national courts as a participant. Nationals showed me how far I had come, and how far the top still is.</p>
+                <p class="kept"><b>WHAT I KEPT</b> I handle pressure well when I'm prepared. So I prepare.</p>
+              </article>
+              <article class="ep card">
+                <div class="ep-img"><img src="../images/academy-group.jpg" alt="Group photo with players at Winners Sports Academy" loading="lazy"><span class="ep-no">EP 04</span></div>
+                <p class="ep-meta">2025 TO 2026 · BEHIND THE GAME</p>
+                <h3>The other side</h3>
+                <p>Athlete performance data at CESSA, IIT Madras. Player specific video clips for RCB's analysts across two IPL seasons. Then back on court as an assistant coach for groups of 11 to 15 players, with individual feedback for each one.</p>
+                <p class="kept"><b>WHAT I KEPT</b> Clarify first, then deliver. It saves everyone time.</p>
+              </article>
+              <article class="ep card">
+                <div class="ep-img"><img src="../images/imt-class.jpg" alt="Class photo with classmates at IMT Ghaziabad" loading="lazy"><span class="ep-no">EP 05</span><span class="ep-new">NEW</span></div>
+                <p class="ep-meta">2026 TO 2028 · IMT GHAZIABAD, DCP</p>
+                <h3>The MBA</h3>
+                <p>In June 2026 I joined the PGDM Dual Country Programme. I'm exploring operations, projects and people management, with live projects at Caplexus Capital and Westside already done. I don't have it all figured out. That's exactly why I'm here.</p>
+                <p class="kept"><b>WHAT I'M LEARNING</b> The court taught me discipline. Business is teaching me perspective.</p>
+              </article>
+              <div class="rail-break"><span>INSTANT REPLAYS</span></div>
+              <button class="replay card" data-full="../images/trophy-final.jpg"><img src="../images/trophy-final.jpg" alt="Receiving a winner's trophy at a badminton tournament" loading="lazy"><span>REPLAY 01 · Trophy day</span></button>
+              <button class="replay card" data-full="../images/beach-trophy.jpg"><img src="../images/beach-trophy.jpg" alt="Holding a team trophy with teammates on the beach" loading="lazy"><span>REPLAY 02 · Team trophy on the beach</span></button>
+              <button class="replay card" data-full="../images/squad-jump.jpg"><img src="../images/squad-jump.jpg" alt="Jumping in the air with friends on the beach" loading="lazy"><span>REPLAY 03 · The squad, mid air</span></button>
+              <button class="replay card" data-full="../images/mountain.jpg"><img src="../images/mountain.jpg" alt="Harish on the Triund trek, snow peaks behind" loading="lazy"><span>REPLAY 04 · Triund trek, above the clouds</span></button>
+              <button class="replay card" data-full="../images/festival-night.jpg"><img src="../images/festival-night.jpg" alt="A big group of friends in festive clothes at a night celebration" loading="lazy"><span>REPLAY 05 · Festival night with friends</span></button>
+              <button class="replay card" data-full="../images/marathon.jpg"><img src="../images/marathon.jpg" alt="Harish receiving a certificate with a medal at the Civil Services Day Marathon" loading="lazy"><span>REPLAY 06 · 4th place, 10K in 35 min</span></button>
+            </div>
+          </section>
+
+          <!-- CH 3 · TRAINING CAMP -->
+          <section class="ch" id="ch3" data-name="TRAINING CAMP" aria-label="Channel 3, training camp">
+            <header class="ch-head">
+              <p class="kicker">TRAINING CAMP · 7 LESSONS</p>
+              <h2 class="ch-title">All learnt <em>the real way.</em></h2>
+            </header>
+            <div class="rail" data-rail>
+              <figure class="drill card">
+                <video src="../images/drills.mp4" poster="../images/drills-poster.jpg" muted loop playsinline aria-label="Badminton footwork drills on court"></video>
+                <figcaption><span class="rec"><i></i>REC</span> the unglamorous part. on repeat.</figcaption>
+              </figure>
+              <article class="lesson card"><span class="l-no">01</span><h3>Discipline</h3><p>Three years of competitive badminton meant the same footwork drills, the same early alarms and the same recovery routines, whether I felt like it or not. Discipline stopped being a word and became a schedule.</p><p class="from">ON COURT, 2023 TO 2026</p></article>
+              <article class="lesson card"><span class="l-no">02</span><h3>Consistency</h3><p>Graduating as batch topper at IISM was not about one big exam. It was three years of turning up and doing the work properly, every single term.</p><p class="from">IISM, MUMBAI</p></article>
+              <article class="lesson card"><span class="l-no">03</span><h3>Competition</h3><p>Reaching the state Top 20 and stepping onto national courts taught me to respect opponents, measure myself honestly and keep wanting more without losing my head.</p><p class="from">STATE AND NATIONAL TOURNAMENTS</p></article>
+              <article class="lesson card"><span class="l-no">04</span><h3>Teamwork</h3><p>As school cricket captain I learnt that eleven good players are not a team until each one knows their role. We went on to win zonal and cluster championships together.</p><p class="from">THE SCHOOL CRICKET GROUND</p></article>
+              <article class="lesson card"><span class="l-no">05</span><h3>Responsibility</h3><p>As school sports captain I sat between the sports teachers and the school management. If something got lost in between, it was on me. I learnt to close loops.</p><p class="from">SPORTS CAPTAIN</p></article>
+              <article class="lesson card"><span class="l-no">06</span><h3>Coordination</h3><p>At the Speedprint Open I prepared fixtures and schedules, handled registrations and kept players and coaches informed, inside tight venue and timing limits. A clear plan is what lets you change it calmly.</p><p class="from">THE TOURNAMENT DESK</p></article>
+              <article class="lesson card"><span class="l-no">07</span><h3>Learning from challenges</h3><p>With RCB, requests often came in parallel and deadlines did not move. I learnt to clarify exactly what the Head Analyst needed before starting, which made fast and accurate work possible.</p><p class="from">TWO IPL SEASONS</p></article>
+            </div>
+          </section>
+
+          <!-- CH 4 · HIGHLIGHTS -->
+          <section class="ch" id="ch4" data-name="HIGHLIGHTS" aria-label="Channel 4, highlights">
+            <header class="ch-head ch-head-row">
+              <div>
+                <p class="kicker">HIGHLIGHTS PACKAGE · 8 STORIES</p>
+                <h2 class="ch-title">Not a resume. <em>The highlights.</em></h2>
+              </div>
+              <div class="filters" role="group" aria-label="Filter highlights">
+                <button class="pill is-on" data-f="all">ALL</button>
+                <button class="pill" data-f="sport">SPORT</button>
+                <button class="pill" data-f="lead">LEADERSHIP</button>
+                <button class="pill" data-f="biz">BUSINESS</button>
+              </div>
+            </header>
+            <div class="rail" data-rail>
+              <article class="hl card" data-t="sport"><p class="hl-when">2025 TO 2026 · TWO IPL SEASONS</p><h3>Royal Challengers Bengaluru</h3><p class="hl-role">Academic Assistant Analyst</p><p><b>THE SITUATION</b> The analysis team needed specific footage of specific players, fast.</p><p><b>MY PART</b> Created and categorised player specific clips by shots, deliveries and match situations. Clarified requirements with the Head Analyst and handled parallel requests within fixed deadlines.</p><p class="take">Accuracy under time pressure starts with asking the right question first.</p></article>
+              <article class="hl card" data-t="sport"><p class="hl-when">JAN TO JUL 2025</p><h3>CESSA, IIT Madras</h3><p class="hl-role">Project Assistant</p><p><b>THE SITUATION</b> A research centre studying how athletes perform, and why.</p><p><b>MY PART</b> Collected athlete performance data through assessments and testing, coordinated with athletes and the research team, and supported sports science activities.</p><p class="take">Good data begins with good conversations.</p></article>
+              <article class="hl card" data-t="sport lead"><p class="hl-when">JAN TO MAY 2026</p><h3>The Court Badminton Academy</h3><p class="hl-role">Assistant Badminton Coach</p><p><b>THE SITUATION</b> Groups of 11 to 15 players, each at a different level.</p><p><b>MY PART</b> Designed and ran training programmes, assessed skills, monitored progress and gave each player individual feedback.</p><p class="take">The same drill does not land the same way for everyone. Watch closely, then adjust.</p></article>
+              <article class="hl card" data-t="lead"><p class="hl-when">27 MARCH 2021</p><h3>Speedprint Open Badminton Tournament</h3><p class="hl-role">Student Lead, Singles Event</p><p><b>THE SITUATION</b> A full singles draw, one venue, and strict capacity and timing limits.</p><p><b>MY PART</b> Prepared fixtures and match schedules, managed registrations, kept players and coaches informed, and coordinated scoring with a coach and volunteers.</p><p class="take">My first real taste of owning the whole thing, start to finish.</p></article>
+              <article class="hl card" data-t="lead sport"><p class="hl-when">DAV PUBLIC SCHOOL, CHENNAI</p><h3>Sports Captain and Cricket Captain</h3><p class="hl-role">Two roles, one lesson</p><p><b>THE SITUATION</b> A team to lead on the field, and a school to represent off it.</p><p><b>MY PART</b> Led the cricket team to zonal and cluster championships. As sports captain, acted as the communication link between sports teachers and school management.</p><p class="take">People follow consistency more than speeches.</p></article>
+              <article class="hl card" data-t="biz"><p class="hl-when">2026 · LIVE PROJECT · CERTIFIED</p><h3>Caplexus Capital</h3><p class="hl-role">Supply Chain and Operations Analyst</p><p><b>THE SITUATION</b> A GenAI based, consulting style project on supply chain and operations.</p><p><b>MY PART</b> Worked as a Supply Chain and Operations Analyst through the project's weekly submissions and completed it with a certificate.</p><p class="take">A first, hands on look at how operations questions are framed in a business setting.</p></article>
+              <article class="hl card" data-t="biz"><p class="hl-when">NOV TO DEC 2026 · LIVE PROJECT · CERTIFIED</p><h3>Westside</h3><p class="hl-role">Product Strategy and Development</p><p><b>THE SITUATION</b> A retail brand's digital product, looked at from every angle.</p><p><b>WHAT IT COVERED</b> Digital product assessment, customer and operational issues, app strategy, feature prioritisation, wireframing, relaunch marketing and performance metrics.</p><p class="take">How a customer problem turns into a product decision.</p></article>
+              <article class="hl card" data-t="sport"><p class="hl-when">ONE DAY EVENT</p><h3>Tata Mumbai Marathon</h3><p class="hl-role">Event Volunteer</p><p><b>THE SITUATION</b> A checkpoint, thousands of runners and a crowd that kept growing.</p><p><b>MY PART</b> Monitored runner movement, coordinated volunteer duties, kept manual runner counts as a backup during congestion and helped runners with water.</p><p class="take">Big events run on small, reliable people.</p></article>
+            </div>
+          </section>
+
+          <!-- CH 5 · LIVE RALLY -->
+          <section class="ch ch-game" id="ch5" data-name="LIVE: YOUR RALLY" aria-label="Channel 5, live rally mini game">
+            <div class="game-wrap">
+              <div class="game-side">
+                <p class="kicker">INTERACTIVE · YOU'RE ON AIR</p>
+                <h2 class="ch-title">Keep the <em>rally alive.</em></h2>
+                <p class="game-help">Move the racket with your mouse, finger or the ◀ ▶ keys. Don't let the shuttle drop.</p>
+                <div class="game-score"><div><span>RALLY</span><b id="gRally">0</b></div><div><span>BEST</span><b id="gBest">0</b></div></div>
+                <p class="game-msg" id="gMsg">Three years of 5am sessions. Let's see yours.</p>
+              </div>
+              <div class="game-court">
+                <canvas id="rally" width="720" height="420" aria-label="Mini badminton rally game"></canvas>
+                <button class="btn btn-a game-start" id="gStart">▶ PLAY</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- CH 6 · SCOUTING REPORT -->
+          <section class="ch" id="ch6" data-name="SCOUTING REPORT" aria-label="Channel 6, scouting report">
+            <header class="ch-head">
+              <p class="kicker">SCOUTING REPORT · HONEST EDITION</p>
+              <h2 class="ch-title">Strengths, work-ons <em>and where he's heading.</em></h2>
+            </header>
+            <div class="rail" data-rail>
+              <article class="scout card scout-str">
+                <h3><span class="sc-ic">▲</span> Strengths</h3>
+                <ul>
+                  <li>Discipline and commitment</li><li>Communication and coordination</li><li>Working with people</li><li>Organising and planning</li><li>Taking responsibility</li><li>Handling pressure, when prepared</li>
+                </ul>
+              </article>
+              <article class="scout card scout-work">
+                <h3><span class="sc-ic">◆</span> Working on</h3>
+                <ul class="meters">
+                  <li><span>Confidence</span><i><b></b></i></li><li><span>Assertiveness</span><i><b></b></i></li><li><span>Delegation</span><i><b></b></i></li><li><span>Saying no</span><i><b></b></i></li><li><span>Holding people accountable</span><i><b></b></i></li>
+                </ul>
+                <p class="note">training in progress. no finish line.</p>
+              </article>
+              <article class="int card"><p class="int-k">EXPLORING · A</p><h3>Operations and supply chain</h3><p class="int-tags">Business operations · Supply chain and logistics · Process improvement · Operational excellence · Planning and execution</p><p class="int-why">A tournament is an operation in miniature. I want to understand the full size version.</p></article>
+              <article class="int card"><p class="int-k">EXPLORING · B</p><h3>Project and programme management</h3><p class="int-tags">Planning · Stakeholders · Timelines and deliverables · Resources · Execution</p><p class="int-why">Fixtures and match schedules were my first project plans.</p></article>
+              <article class="int card"><p class="int-k">EXPLORING · C</p><h3>People and management</h3><p class="int-tags">People management · Talent management · HR operations · Team leadership</p><p class="int-why">Coaching showed me how much changes when one person gets the right feedback.</p></article>
+              <article class="int card"><p class="int-k">EXPLORING · D</p><h3>Sports and entertainment</h3><p class="int-tags">Sports management · Event coordination</p><p class="int-why">It's where I come from. It may well be where I return.</p></article>
+              <article class="int card"><p class="int-k">EXPLORING · E</p><h3>Entrepreneurship</h3><p class="int-tags">Building something of my own</p><p class="int-why">A big dream I'm in no hurry to rush, and no mood to give up.</p></article>
+              <p class="scout-foot card">Directions, not destinations. None of these are claims of expertise.</p>
+            </div>
+          </section>
+
+          <!-- CH 7 · NEXT SEASON -->
+          <section class="ch" id="ch7" data-name="NEXT SEASON: DUBAI" aria-label="Channel 7, next season in Dubai">
+            <header class="ch-head">
+              <p class="kicker">COMING UP NEXT SEASON</p>
+              <h2 class="ch-title">Next stop: <em>Dubai.</em></h2>
+            </header>
+            <div class="rail" data-rail>
+              <figure class="sea card"><img src="../images/sea.jpg" alt="Harish standing in the sea at sunrise" loading="lazy"><figcaption>early mornings never stopped.</figcaption></figure>
+              <article class="dxb card">
+                <p class="dxb-k">LOADING SEASON 2 · DUBAI</p>
+                <div class="dxb-bar"><span id="dxbBar"></span></div>
+                <p class="dxb-v">MBA YEAR 1 OF 2</p>
+                <p>The second leg of my Dual Country Programme takes me to Dubai. I want to learn how business runs in one of the world's fastest moving cities, and build my career there in operations, projects or people management.</p>
+                <p class="note">big dreams, same early mornings.</p>
+              </article>
+              <article class="board card" aria-label="Departures board">
+                <p class="board-k">DEPARTURES</p>
+                <div class="b-row b-head"><span>FLIGHT</span><span>TO</span><span>STATUS</span></div>
+                <div class="b-row"><span>HR 2026</span><span class="flap" data-word="GHAZIABAD">GHAZIABAD</span><span class="ok">LANDED</span></div>
+                <div class="b-row"><span>HR 2027</span><span class="flap" data-word="DUBAI">DUBAI</span><span class="go">BOARDING</span></div>
+                <div class="b-row"><span>HR 2028</span><span class="flap" data-word="THE WORLD">THE WORLD</span><span class="wait">SCHEDULED</span></div>
+              </article>
+              <article class="become card">
+                <h3>Who I'm working to become</h3>
+                <ol>
+                  <li>Someone who leads teams effectively</li><li>Who coordinates people and resources well</li><li>Who can manage projects and operations</li><li>Who makes sound decisions</li><li>Who takes ownership</li><li>Who delivers results while developing the people around him</li>
+                </ol>
+                <p class="note">give me a clear starting point. I'll take it from there.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- CH 8 · TROPHY CABINET -->
+          <section class="ch" id="ch8" data-name="TROPHY CABINET" aria-label="Channel 8, certificates">
+            <header class="ch-head ch-head-row">
+              <div>
+                <p class="kicker">OFF COURT TRAINING · 2026</p>
+                <h2 class="ch-title"><i class="num" data-to="27">27</i> certificates. <em>Foundations, not claims.</em></h2>
+              </div>
+              <div class="filters" role="group" aria-label="Filter certificates" id="certFilters">
+                <button class="pill is-on" data-c="all">ALL</button>
+                <button class="pill" data-c="Management">MANAGEMENT</button>
+                <button class="pill" data-c="People">PEOPLE</button>
+                <button class="pill" data-c="Data">DATA AND AI</button>
+                <button class="pill" data-c="Marketing">MARKETING</button>
+                <button class="pill" data-c="Accounting">ACCOUNTING</button>
+              </div>
+            </header>
+            <div class="rail rail-certs" data-rail id="certs"></div>
+          </section>
+
+          <!-- CH 9 · PRESS ROOM -->
+          <section class="ch ch-press" id="ch9" data-name="PRESS ROOM" aria-label="Channel 9, contact">
+            <div class="press">
+              <div class="press-l">
+                <p class="kicker">POST MATCH PRESS ROOM</p>
+                <h2 class="ch-title big">Let's <em>talk.</em></h2>
+                <p class="press-text">Always open to meaningful conversations, interesting challenges and opportunities to learn from people doing remarkable things.</p>
+                <div class="mics" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="press-r">
+                <a class="line" href="mailto:dcp26harishrajasekaran@imt.ac.in"><span>EMAIL</span><b>dcp26harishrajasekaran@imt.ac.in</b><i>↗</i></a>
+                <a class="line" href="https://www.linkedin.com/in/harish-rajasekaran/" target="_blank" rel="noopener"><span>LINKEDIN</span><b>in/harish-rajasekaran</b><i>↗</i></a>
+                <a class="line" href="tel:+916382442439"><span>PHONE</span><b>+91 63824 42439</b><i>↗</i></a>
+                <a class="line" href="../cv/Harish_Rajasekaran_CV.pdf" download><span>CV</span><b>Download my CV (PDF)</b><i>↓</i></a>
+                <button class="copy" id="copyEmail" data-email="dcp26harishrajasekaran@imt.ac.in">COPY EMAIL</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Rail arrows -->
+        <button class="rail-btn rail-prev" id="railPrev" aria-label="Scroll left">◀</button>
+        <button class="rail-btn rail-next" id="railNext" aria-label="Scroll right">▶</button>
+
+        <!-- News crawl -->
+        <div class="crawl" aria-hidden="true">
+          <span class="crawl-k">BREAKING</span>
+          <div class="crawl-track"><div class="crawl-move" id="crawl"></div></div>
+        </div>
+        <div class="glass" aria-hidden="true"></div>
+      </div>
+
+      <!-- Control panel -->
+      <div class="panel">
+        <div class="speaker" aria-hidden="true"></div>
+        <div class="knob-wrap">
+          <button class="knob" id="knob" aria-label="Next channel"><span class="knob-mark"></span></button>
+          <span class="knob-k">CHANNEL</span>
+        </div>
+        <div class="chbtns">
+          <button class="cbtn" id="chUp" aria-label="Channel up">CH ▲</button>
+          <button class="cbtn" id="chDown" aria-label="Channel down">CH ▼</button>
+        </div>
+        <div class="led" aria-hidden="true"><i id="led"></i><span id="ledNum">01</span></div>
+      </div>
+    </div>
+    <div class="tv-feet" aria-hidden="true"><i></i><i></i></div>
+  </div>
+
+  <!-- ======================= CHANNEL GUIDE ======================= -->
+  <nav class="guide" aria-label="Channel guide">
+    <p class="guide-k">TV GUIDE · TONIGHT</p>
+    <div class="guide-row" id="guide">
+      <button data-ch="1" class="is-on"><span>01</span>PLAYER PROFILE</button>
+      <button data-ch="2"><span>02</span>THE JOURNEY</button>
+      <button data-ch="3"><span>03</span>TRAINING CAMP</button>
+      <button data-ch="4"><span>04</span>HIGHLIGHTS</button>
+      <button data-ch="5"><span>05</span>LIVE: YOUR RALLY</button>
+      <button data-ch="6"><span>06</span>SCOUTING REPORT</button>
+      <button data-ch="7"><span>07</span>NEXT SEASON</button>
+      <button data-ch="8"><span>08</span>TROPHY CABINET</button>
+      <button data-ch="9"><span>09</span>PRESS ROOM</button>
+    </div>
+    <p class="guide-hint">TUNE WITH THE GUIDE, THE KNOB, OR ▲ ▼ KEYS · SCROLL SIDEWAYS INSIDE A CHANNEL</p>
+  </nav>
+</main>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img id="lbImg" alt="">
+  <button class="lb-x" id="lbX">CLOSE ✕</button>
+</div>
+
+<script src="hrtv.js"></script>
+</body>
+</html>
