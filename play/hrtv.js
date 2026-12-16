@@ -649,5 +649,15 @@ const CERTS = [
 
   /* ---------- Start ---------- */
   screen.classList.add('no-rail');
-  if (/^#ch\d$/.test(location.hash)) { /* deep link: still show the power screen, then jump */ }
+  /* deep link (for example from the professional site): switch the TV on and jump straight there */
+  if (/^#ch\d+$/.test(location.hash)) setTimeout(function () { powerOn(); }, 250);
+
+  /* ---------- Switch to the professional site at the matching section ---------- */
+  var PRO = ['top', 'journey', 'reel', 'shaped', 'experiences', 'interests', 'interests', 'becoming', 'training', 'connect'];
+  var pro = $('#proSwitch');
+  if (pro) pro.addEventListener('click', function (e) {
+    var id = PRO[on ? cur : 0] || 'top';
+    pro.href = '../' + (id === 'top' ? '' : '#' + id);
+  });
+
 })();

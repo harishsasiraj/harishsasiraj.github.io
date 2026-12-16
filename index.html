@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body class="is-loading">
 
@@ -850,6 +850,15 @@
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setInterval(noise, reduce?1000:80); noise();
   setTimeout(function(){ a.classList.add('is-in'); }, 400);
+  var MAP={journey:2,shaped:4,experiences:5,interests:7,becoming:8,training:9,connect:10};
+  function chFor(){
+    var best=1, line=innerHeight*0.4;
+    document.querySelectorAll('section[id]').forEach(function(sec){ if(MAP[sec.id] && sec.getBoundingClientRect().top<=line) best=MAP[sec.id]; });
+    var reel=document.getElementById('reel');
+    if(best===2 && reel){ var r=reel.getBoundingClientRect(); if(r.top<line && r.bottom>0) best=3; }
+    return best;
+  }
+  a.addEventListener('click', function(){ var c=chFor(); a.href='play/'+(c>1?'#ch'+c:''); }, true);
   a.addEventListener('click', function(e){
     if(reduce||e.metaKey||e.ctrlKey) return;
     e.preventDefault(); document.body.classList.add('switching-off');
