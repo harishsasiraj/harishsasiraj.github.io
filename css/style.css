@@ -723,3 +723,9 @@ section[id], main#top { scroll-margin-top: 70px; }
   .court-net { transform: none; transition: none; } .court-side { opacity: 1; }
   .net-tape span { opacity: 1; }
 }
+
+/* Link to the HRTV edition (v8) */
+.nav ul a.nav-tv { display: inline-flex; align-items: center; gap: .4rem; background: var(--ink); color: var(--ivory); border-radius: 99px; padding: .4rem .8rem !important; font: 400 .9rem/1 var(--sport); letter-spacing: .08em; transition: background .3s, transform .3s var(--ease); }
+.nav ul a.nav-tv::after { display: none; }
+.nav ul a.nav-tv b { width: 7px; height: 7px; border-radius: 50%; background: #FF3B3B; box-shadow: 0 0 8px #FF3B3B; animation: blink 1.4s infinite; }
+.nav ul a.nav-tv:hover { background: var(--accent); transform: translateY(-1px); }

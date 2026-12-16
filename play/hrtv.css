@@ -551,3 +551,27 @@ body:not(.off) .led i { background: #FF3B3B; box-shadow: 0 0 10px #FF3B3B; }
 .rail-certs .cert-thumb { background: #F4F4F5; }
 .rail-certs .cert-thumb img { object-fit: contain; object-position: center; }
 .rail-certs .cert-d { flex-wrap: wrap; gap: .1rem .6rem; }
+
+/* =========================================================
+   v3: smoother tuning, game button fix
+   ========================================================= */
+.game-start[hidden] { display: none; }
+/* Softer channel change: a quick static flash and fade, no hue jumps or skew */
+.screen.tuning .channels { animation: tuneSoft .36s ease-out; }
+@keyframes tuneSoft { 0% { opacity: 1; transform: none; } 35% { opacity: .2; transform: scale(1.008); filter: brightness(1.4); } 100% { opacity: 1; transform: none; filter: none; } }
+.screen.tuning .noise { opacity: .45; }
+.ch { transition: opacity .3s ease, visibility .3s; }
+/* Cards glide in, once per visit */
+.ch .card { animation: none !important; opacity: 0; transform: translateX(28px); transition: opacity .55s var(--ease), transform .55s var(--ease), border-color .35s, box-shadow .35s; transition-delay: calc(var(--i, 0) * 55ms + 120ms), calc(var(--i, 0) * 55ms + 120ms), 0s, 0s; }
+.ch.is-on .card.in { opacity: 1; transform: none; }
+.ch.is-on .card.in:hover { transform: translateY(-6px); transition-delay: 0s; }
+/* Calmer title glitch: rarer and smaller */
+.glitch::before { animation-duration: 7s; }
+.glitch::after { animation-duration: 8.5s; }
+@keyframes gl1 { 0%, 94%, 100% { transform: translate(0); opacity: 0; } 95% { transform: translate(-2px, 0); opacity: .7; clip-path: inset(20% 0 55% 0); } 97% { transform: translate(2px, 0); clip-path: inset(50% 0 30% 0); } }
+@keyframes gl2 { 0%, 93%, 100% { transform: translate(0); opacity: 0; } 94% { transform: translate(2px, 0); opacity: .7; clip-path: inset(60% 0 10% 0); } 96% { transform: translate(-2px, 0); clip-path: inset(30% 0 50% 0); } }
+.rail { scroll-padding-inline: clamp(22px, 3vw, 46px); }
+.chip-start { border-color: var(--accent); background: rgba(203,75,47,.2); }
+.chip-start:hover { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+.cbtn-home { color: var(--accent-2); }
+@media (max-width: 820px) { .cbtn-home { font-size: .55rem; } }

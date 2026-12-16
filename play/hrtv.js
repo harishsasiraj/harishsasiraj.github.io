@@ -227,7 +227,7 @@ const CERTS = [
   var body = document.body, screen = $('#screen');
   var chans = $$('.ch'), N = chans.length;
   var hues = ['#CB4B2F', '#C2410C', '#7C3AED', '#B45309', '#9F1239', '#15803D', '#1D4ED8', '#0E7490', '#A16207', '#CB4B2F'];
-  var cur = 0, on = false, tuningLock = false;
+  var cur = 0, on = false, tuningLock = false, cool = 0;
 
   /* ---------- Sound (off by default) ---------- */
   var soundOn = false, actx = null;
@@ -331,7 +331,7 @@ const CERTS = [
     $$('.card', ch).forEach(function (c) {
       if (c.hidden) return;
       c.style.setProperty('--i', Math.min(k++, 8));
-      c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
+      c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
     });
   }
   document.addEventListener('pointermove', function (e) {
@@ -380,13 +380,15 @@ const CERTS = [
     opts = opts || {};
     i = (i + N) % N;
     if (!on || (i === cur && !opts.force) || tuningLock) return;
-    tuningLock = true;
+    tuningLock = true; cool = Math.max(cool, Date.now() + 700);
     var dir = i > cur ? 1 : -1, prev = cur;
     cur = i;
     hiss(.32); blip(220 + i * 40, .05, 'sawtooth', .02);
     if (!reduce) { screen.classList.add('tuning'); noiseRun = true; drawNoise(); }
     swoosh(opts.force ? 1 : dir);
     setTimeout(function () {
+      $$('[data-rail]', chans[i]).forEach(function (r) { r.scrollLeft = 0; });
+      chans[i].scrollTop = 0;
       chans[prev].classList.remove('is-on');
       chans[i].classList.add('is-on');
       restagger(chans[i]);
@@ -428,6 +430,14 @@ const CERTS = [
     if (target > 0) setTimeout(function () { tune(target); }, 900);
   }
   $('#powerBtn').addEventListener('click', function () { powerOn(); });
+  function goHome() {
+    if (!on) { powerOn(); return; }
+    if (cur === 0) { blip(500, .05); return; }
+    tune(0);
+  }
+  $('#homeBtn').addEventListener('click', goHome);
+  $('#homeBtn2').addEventListener('click', goHome);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Home' && on) { e.preventDefault(); goHome(); } });
 
   /* ---------- Rails: wheel, drag, arrows ---------- */
   function curRail() { return $('[data-rail]', chans[cur]); }
@@ -449,9 +459,10 @@ const CERTS = [
   });
 
   /* Wheel: sideways inside a rail, and at the ends (or on channels without a rail) it changes channel */
-  var acc = 0, accT = 0, cool = 0;
+  var acc = 0, accT = 0;
   screen.addEventListener('wheel', function (e) {
     if (!on || window.innerWidth <= 820) return;
+    if (tuningLock || Date.now() < cool) { e.preventDefault(); return; }
     var dy = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : 0;
     if (!dy) return;
     var r = curRail();
@@ -464,7 +475,7 @@ const CERTS = [
     if (now < cool) return;
     if (now - accT > 400) acc = 0;
     acc += dy; accT = now;
-    if (Math.abs(acc) > 220) { cool = now + 900; tune(cur + (acc > 0 ? 1 : -1)); acc = 0; }
+    if (Math.abs(acc) > 220) { cool = now + 1100; tune(cur + (acc > 0 ? 1 : -1)); acc = 0; }
   }, { passive: false });
 
   /* ---------- Keyboard ---------- */
