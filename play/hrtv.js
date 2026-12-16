@@ -373,6 +373,16 @@ const CERTS = [
     s.animate(fr, { duration: 650, easing: 'cubic-bezier(.3,.2,.4,1)' }).onfinish = function () { s.remove(); };
   }
 
+  /* ---------- Reset a channel to its start ---------- */
+  function resetChannel(ch) {
+    var go = function () {
+      $$('[data-rail]', ch).forEach(function (r) { r.style.scrollSnapType = 'none'; r.scrollLeft = 0; });
+      ch.scrollTop = 0;
+    };
+    go();
+    requestAnimationFrame(function () { go(); setTimeout(function () { go(); $$('[data-rail]', ch).forEach(function (r) { r.style.scrollSnapType = ''; }); }, 420); });
+  }
+
   /* ---------- Tune ---------- */
   var knob = $('#knob'), led = $('#ledNum'), osdCh = $('#osdCh'), osdName = $('#osdName'), guideBtns = $$('#guide button'), osdTimer;
   function hasRail(i) { return !!$('[data-rail]', chans[i]); }
@@ -387,8 +397,7 @@ const CERTS = [
     if (!reduce) { screen.classList.add('tuning'); noiseRun = true; drawNoise(); }
     swoosh(opts.force ? 1 : dir);
     setTimeout(function () {
-      $$('[data-rail]', chans[i]).forEach(function (r) { r.scrollLeft = 0; });
-      chans[i].scrollTop = 0;
+      resetChannel(chans[i]);
       chans[prev].classList.remove('is-on');
       chans[i].classList.add('is-on');
       restagger(chans[i]);
@@ -432,11 +441,12 @@ const CERTS = [
   $('#powerBtn').addEventListener('click', function () { powerOn(); });
   function goHome() {
     if (!on) { powerOn(); return; }
-    if (cur === 0) { blip(500, .05); return; }
+    if (cur === 0) { resetChannel(chans[0]); blip(500, .05); return; }
     tune(0);
   }
   $('#homeBtn').addEventListener('click', goHome);
   $('#homeBtn2').addEventListener('click', goHome);
+  $('#homeBtn3').addEventListener('click', goHome);
   document.addEventListener('keydown', function (e) { if (e.key === 'Home' && on) { e.preventDefault(); goHome(); } });
 
   /* ---------- Rails: wheel, drag, arrows ---------- */
@@ -468,8 +478,10 @@ const CERTS = [
     var r = curRail();
     if (r && r.scrollWidth > r.clientWidth + 4) {
       var atStart = r.scrollLeft <= 2, atEnd = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
-      if (!((dy < 0 && atStart) || (dy > 0 && atEnd))) { e.preventDefault(); r.scrollLeft += dy * 1.8; acc = 0; return; }
+      /* inside a channel with cards the wheel only scrolls sideways; it never jumps channel */
+      e.preventDefault(); r.scrollLeft += dy * 1.8; acc = 0; return;
     }
+    if (r) { e.preventDefault(); return; }
     e.preventDefault();
     var now = Date.now();
     if (now < cool) return;
@@ -500,6 +512,44 @@ const CERTS = [
     lbImg.src = t.dataset.full; lbImg.alt = (t.querySelector('img') || {}).alt || ''; lb.hidden = false; blip(760, .05);
   });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target.id === 'lbX') closeLb(); });
+
+  /* ---------- Spotlight: open any story card in full ---------- */
+  var spot = $('#spot'), spotBody = $('#spotBody'), spotK = $('#spotK'), spotList = [], spotI = 0;
+  var SPOT_SEL = '.ep, .lesson, .hl, .int, .scout, .dxb, .become';
+  $$(SPOT_SEL).forEach(function (c) {
+    c.classList.add('expandable');
+    c.setAttribute('tabindex', '0');
+    var t = document.createElement('span'); t.className = 'expand'; t.setAttribute('aria-hidden', 'true'); t.textContent = '⤢ READ'; c.appendChild(t);
+  });
+  function showSpot(k) {
+    spotI = (k + spotList.length) % spotList.length;
+    var c = spotList[spotI];
+    spotBody.innerHTML = c.innerHTML;
+    $$('.expand', spotBody).forEach(function (x) { x.remove(); });
+    spotBody.className = 'spot-body ' + c.className.replace(/\b(card|expandable|in)\b/g, '');
+    spotK.textContent = 'CH ' + String(cur + 1).padStart(2, '0') + ' · ' + chans[cur].dataset.name + ' · ' + (spotI + 1) + ' / ' + spotList.length;
+    spot.hidden = false; blip(700, .05);
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.expandable');
+    if (!c || e.target.closest('a, button')) return;
+    spotList = $$(SPOT_SEL, chans[cur]).filter(function (x) { return !x.hidden; });
+    showSpot(spotList.indexOf(c));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!spot.hidden) {
+      if (e.key === 'Escape') spot.hidden = true;
+      else if (e.key === 'ArrowRight') showSpot(spotI + 1);
+      else if (e.key === 'ArrowLeft') showSpot(spotI - 1);
+      e.stopImmediatePropagation(); return;
+    }
+    var c = document.activeElement;
+    if (e.key === 'Enter' && c && c.classList && c.classList.contains('expandable')) { spotList = $$(SPOT_SEL, chans[cur]).filter(function (x) { return !x.hidden; }); showSpot(spotList.indexOf(c)); }
+  }, true);
+  $('#spotX').addEventListener('click', function () { spot.hidden = true; });
+  $('#spotPrev').addEventListener('click', function () { showSpot(spotI - 1); });
+  $('#spotNext').addEventListener('click', function () { showSpot(spotI + 1); });
+  spot.addEventListener('click', function (e) { if (e.target === spot) spot.hidden = true; });
 
   /* ---------- Copy email ---------- */
   var toast = document.createElement('p'); toast.className = 'toast'; toast.setAttribute('role', 'status'); body.appendChild(toast);
@@ -575,11 +625,11 @@ const CERTS = [
       st.run = false; blip(160, .3, 'sawtooth', .05);
       if (st.rally > best) { best = st.rally; localStorage.setItem('hrtvBest', best); elB.textContent = best; msg.textContent = 'New best: ' + best + '. That is the habit.'; }
       else msg.textContent = 'Rally of ' + st.rally + '. Reset, breathe, go again.';
-      startBtn.textContent = '↻ PLAY AGAIN'; startBtn.hidden = false;
+      startBtn.textContent = '↻ PLAY AGAIN'; startBtn.hidden = false; startBtn.style.display = '';
     }
     function start() {
       Object.assign(st, { run: true, x: W / 2, y: 70, vx: (Math.random() - .5) * 4, vy: 0, rally: 0, trail: [] });
-      elR.textContent = 0; msg.textContent = 'Eyes on the shuttle.'; startBtn.hidden = true;
+      elR.textContent = 0; msg.textContent = 'Eyes on the shuttle.'; startBtn.hidden = true; startBtn.style.display = 'none';
       cancelAnimationFrame(st.raf); st.raf = requestAnimationFrame(loop);
     }
     function pos(e) { var r = cv.getBoundingClientRect(); st.px = (e.clientX - r.left) / r.width * W - 20; }
@@ -589,7 +639,7 @@ const CERTS = [
     document.addEventListener('keydown', function (e) { if (cur === 5 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { keys[e.key] = true; e.preventDefault(); } });
     document.addEventListener('keyup', function (e) { keys[e.key] = false; });
     draw();
-    return { pause: function () { if (st.run) { cancelAnimationFrame(st.raf); st.run = false; startBtn.hidden = false; startBtn.textContent = '▶ RESUME'; } }, draw: draw };
+    return { pause: function () { if (st.run) { cancelAnimationFrame(st.raf); st.run = false; startBtn.hidden = false; startBtn.style.display = ''; startBtn.textContent = '▶ RESUME'; } }, draw: draw };
   })();
 
   /* ---------- Full photos: blurred copy behind a contained image ---------- */

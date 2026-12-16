@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=VT323&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hrtv.css">
+  <link rel="stylesheet" href="hrtv.css?v=5">
 </head>
 <body class="off">
 
@@ -56,7 +56,7 @@
 
         <!-- On screen display -->
         <div class="osd" aria-hidden="true"><span class="osd-ch" id="osdCh">CH 01</span><span class="osd-name" id="osdName">PLAYER PROFILE</span></div>
-        <div class="bug" aria-hidden="true"><span class="bug-live"><i></i>LIVE</span><span class="bug-logo">HR<b>TV</b></span></div>
+        <div class="bug"><span class="bug-live" aria-hidden="true"><i></i>LIVE</span><span class="bug-logo" aria-hidden="true">HR<b>TV</b></span><button class="bug-home" id="homeBtn3" aria-label="Back to channel 1">⏮ START</button></div>
 
         <!-- ================= CHANNELS ================= -->
         <div class="channels" id="channels">
@@ -372,12 +372,25 @@
   </nav>
 </main>
 
+<!-- Spotlight: any card opens here in full -->
+<div class="spot" id="spot" hidden role="dialog" aria-modal="true" aria-label="Full story">
+  <div class="spot-box">
+    <p class="spot-k" id="spotK">HRTV · FULL STORY</p>
+    <div class="spot-body" id="spotBody"></div>
+    <div class="spot-nav">
+      <button class="btn" id="spotPrev">◀ PREV</button>
+      <button class="btn btn-a" id="spotX">CLOSE ✕</button>
+      <button class="btn" id="spotNext">NEXT ▶</button>
+    </div>
+  </div>
+</div>
+
 <!-- Lightbox -->
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
   <img id="lbImg" alt="">
   <button class="lb-x" id="lbX">CLOSE ✕</button>
 </div>
 
-<script src="hrtv.js"></script>
+<script src="hrtv.js?v=5"></script>
 </body>
 </html>
