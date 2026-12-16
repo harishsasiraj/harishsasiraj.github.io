@@ -803,3 +803,8 @@ body.switching-off .tv-off { opacity: 1; transition: opacity .35s .25s; }
 .hero-meta .tune-tv .tt-logo { display: flex; align-items: center; justify-content: center; letter-spacing: .04em; font-family: "Bebas Neue", sans-serif; }
 .hero-meta .tune-tv .tt-label { flex-direction: column; text-transform: none; }
 .hero-meta .tune-tv .tt-label small { text-transform: uppercase; letter-spacing: .08em; }
+/* v3: TV button in normal flow at the right end of the meta row */
+.hero-meta .tune-tv { position: relative; top: auto; right: auto; bottom: auto; margin: 0 0 0 auto; transform: none; }
+.hero-meta .tune-tv.is-in { transform: none; }
+.hero-meta .tune-tv:hover { transform: translateY(-2px); }
+@media (max-width: 640px) { .hero-meta { padding-right: 0; min-height: 0; row-gap: .6rem; } .hero-meta .tune-tv { margin-left: 0; } }
