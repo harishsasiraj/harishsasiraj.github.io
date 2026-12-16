@@ -108,3 +108,27 @@ html.tossing, html.tossing body { overflow: hidden; }
   .coin.flipping, .toss.is-flipping .coin-shadow, .toss-btn, .chal::before { animation: none !important; }
   .review.play .rv-path, .review.play .rv-mark, .review.play .rv-zoom, .review.play .rv-call, .review.play .rv-ev { animation-duration: .01s !important; animation-delay: 0s !important; }
 }
+/* v2: compact layout after the toss so the options always fit */
+.toss { overflow-y: auto; align-items: center; }
+.toss-inner { margin: auto 0; }
+.toss-h, .toss-sub, .coin-wrap, .toss-k { transition: all .45s cubic-bezier(.2,.7,.1,1); }
+.toss.picked .toss-sub { display: none; }
+.toss.picked .toss-k { margin-bottom: 6px; }
+.toss.picked .toss-h { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+.toss.picked .toss-h br { display: none; }
+.toss.picked .coin-wrap { height: 96px; margin: 10px auto 4px; }
+.toss.picked .coin { top: 4px; transform-origin: center; }
+.toss.picked .coin-shadow { display: none; }
+.toss.picked .coin-wrap .coin { scale: .66; top: -12px; }
+.toss.picked .toss-pick h3 { font-size: 1.5rem; margin-bottom: 12px; }
+.toss.picked .opt { padding: 14px 18px; }
+@media (max-height: 760px) {
+  .coin-wrap { height: 160px; margin: 16px auto 6px; }
+  .coin { top: 22px; }
+  .toss-h { font-size: clamp(2rem, 5vw, 3.2rem); }
+}
+@media (max-width: 560px) {
+  .toss.picked .opt small { display: none; }
+  .toss.picked .opt { padding: 12px 16px; }
+}
+.toss.picked .coin-wrap .coin { animation: none; top: -16px; scale: .66; }

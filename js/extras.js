@@ -27,6 +27,7 @@
       requestAnimationFrame(function () { coin.style.transform = 'rotateY(' + turns + 'deg)'; });
       setTimeout(function () {
         btn.hidden = true;
+        toss.classList.add('picked');
         res.textContent = heads ? 'Heads · the coin says serve' : 'Shuttle side · the coin says receive';
         (heads ? serve : recv).classList.add('is-pick');
         pick.hidden = false;
