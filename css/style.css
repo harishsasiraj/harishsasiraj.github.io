@@ -810,3 +810,12 @@ body.switching-off .tv-off { opacity: 1; transition: opacity .35s .25s; }
 @media (max-width: 640px) { .hero-meta { padding-right: 0; min-height: 0; row-gap: .6rem; } .hero-meta .tune-tv { margin-left: 0; } }
 .hero-meta .tune-tv .tt-label small.tt-q { text-transform: none; letter-spacing: 0; font: italic 500 .74rem/1.3 "Manrope", sans-serif; color: #e8a08f; margin-bottom: 2px; }
 @media (max-width: 640px) { .hero-meta .tune-tv .tt-label small.tt-q { display: block; } }
+/* Mini HRTV switch, sits on top of the scorecard */
+.tv-mini { position: fixed; right: 16px; bottom: 150px; z-index: 47; width: 172px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: .4rem;
+  padding: .5rem .7rem; border-radius: 4px; background: #111114; color: #FAFAFA; text-decoration: none; font: 600 .74rem/1 "Manrope", sans-serif; letter-spacing: .02em;
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .5s, transform .5s, background .25s; }
+.tv-mini.on { opacity: 1; transform: none; pointer-events: auto; }
+.tv-mini b { color: #CB4B2F; font: 400 1rem/1 "Bebas Neue", sans-serif; letter-spacing: .06em; }
+.tv-mini i { width: 7px; height: 7px; border-radius: 50%; background: #ff4a4a; box-shadow: 0 0 8px #ff4a4a; animation: blink 1.2s infinite; }
+.tv-mini:hover { background: #CB4B2F; } .tv-mini:hover b { color: #fff; }
+@media (max-width: 760px) { .tv-mini { width: auto; border-radius: 99px; padding: .45rem .8rem; } }

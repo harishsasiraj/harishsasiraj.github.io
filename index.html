@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body class="is-loading">
 
@@ -841,6 +841,7 @@
 <p class="toast mono" role="status" aria-live="polite"></p>
 
 <script src="js/main.js"></script>
+<a href="play/" class="tv-mini" id="tvMini" aria-label="Switch to HRTV, the TV edition, at this section"><i aria-hidden="true"></i>Switch to <b>HRTV</b> ▸</a>
 <div class="tv-off" id="tvOff" aria-hidden="true"></div>
 <script>
 (function(){
@@ -858,12 +859,19 @@
     if(best===2 && reel){ var r=reel.getBoundingClientRect(); if(r.top<line && r.bottom>0) best=3; }
     return best;
   }
-  a.addEventListener('click', function(){ var c=chFor(); a.href='play/'+(c>1?'#ch'+c:''); }, true);
-  a.addEventListener('click', function(e){
-    if(reduce||e.metaKey||e.ctrlKey) return;
-    e.preventDefault(); document.body.classList.add('switching-off');
-    setTimeout(function(){ location.href=a.getAttribute('href'); }, 650);
+  var mini=document.getElementById('tvMini'), card=document.querySelector('.scorecard');
+  [a, mini].forEach(function(el){ if(!el) return;
+    el.addEventListener('click', function(){ var c=chFor(); el.href='play/'+(c>1?'#ch'+c:''); }, true);
+    el.addEventListener('click', function(e){
+      if(reduce||e.metaKey||e.ctrlKey) return;
+      e.preventDefault(); document.body.classList.add('switching-off');
+      setTimeout(function(){ location.href=el.getAttribute('href'); }, 650);
+    });
   });
+  if(mini && card){
+    var sync=function(){ mini.style.bottom=(card.offsetHeight+16+10)+'px'; mini.classList.toggle('on', card.classList.contains('on')); };
+    new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['class']}); addEventListener('resize',sync); sync();
+  }
   window.addEventListener('pageshow', function(){ document.body.classList.remove('switching-off'); });
 })();
 </script>
