@@ -126,18 +126,20 @@
   const matchEl = $('.match'), card = $('.scorecard'), scMe = $('#scMe'), scShot = $('#scShot'), gameOver = $('.game-over');
   // y0: start height, y1: end height, h: arc height (fractions of the viewport)
   const profiles = {
-    'Serve':       { y0: .70, y1: .46, h: .26 },
-    'Clear':       { y0: .58, y1: .52, h: .42 },
-    'Drop shot':   { y0: .30, y1: .74, h: .16 },
-    'Smash':       { y0: .18, y1: .84, h: .02 },
-    'Net play':    { y0: .56, y1: .58, h: .10 },
-    'Drive':       { y0: .48, y1: .50, h: .04 },
-    'Lift':        { y0: .78, y1: .34, h: .34 },
-    'Match point': { y0: .22, y1: .82, h: .03 }
+    'Serve':       { y0: .68, y1: .40, h: .24 },
+    'Clear':       { y0: .40, y1: .30, h: .34 },
+    'Drop shot':   { y0: .30, y1: .60, h: .10 },
+    'Smash':       { y0: .60, y1: .78, h: 0 },
+    'Net play':    { y0: .78, y1: .70, h: .10 },
+    'Drive':       { y0: .70, y1: .56, h: .03 },
+    'Lift':        { y0: .56, y1: .30, h: .30 },
+    'Match point': { y0: .30, y1: .82, h: 0 }
   };
   let curShot = -1, points = 0, gameShown = false;
   const pos = { x: 0, y: 0, a: 0, init: false };
   const hist = [];
+  const rk = { l: 0, r: 0, init: false };
+  const RK_HEAD = 39;   // px from the racket's top edge to the centre of its head
 
   function target() {
     const focus = innerHeight * 0.55;
@@ -155,18 +157,21 @@
     });
     const a = at(t), b = at(Math.min(1, t + 0.01)), c = at(Math.max(0, t - 0.01));
     const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI - 90;
-    return { i, t, x: a.x, y: a.y, ang, ltr };
+    const s0 = at(0), s1 = at(1);
+    const yL = ltr ? s0.y : s1.y, yR = ltr ? s1.y : s0.y;
+    return { i, t, x: a.x, y: a.y, ang, ltr, yL, yR };
   }
-  function onShot(i, ltr) {
-    swing(ltr ? 'l' : 'r');
+  function onShot(i, ltr, dir) {
+    swing(dir >= 0 ? (ltr ? 'l' : 'r') : (ltr ? 'r' : 'l'));
     const name = shotSections[i].dataset.shot;
     scShot.textContent = name;
     if (i > 0) { call.textContent = name + (i === shotSections.length - 1 ? '' : '!'); call.classList.remove('show'); void call.offsetWidth; call.classList.add('show'); }
-    if (i > points) { points = i; scMe.textContent = String(points).padStart(2, '0'); scMe.classList.remove('bump'); void scMe.offsetWidth; scMe.classList.add('bump'); }
+    if (i !== points) { points = i; scMe.textContent = String(points).padStart(2, '0'); scMe.classList.remove('bump'); void scMe.offsetWidth; scMe.classList.add('bump'); }
   }
   function gameDone() {
     if (gameShown) return; gameShown = true;
     points = shotSections.length; scMe.textContent = String(points).padStart(2, '0');
+    scMe.classList.remove('bump'); void scMe.offsetWidth; scMe.classList.add('bump');
     gameOver.classList.add('show');
     for (let k = 0; k < 26; k++) {
       const s = document.createElement('span');
@@ -191,7 +196,15 @@
     hist.push([(pos.x / innerWidth * 100).toFixed(2), (pos.y / innerHeight * 100).toFixed(2)]);
     if (hist.length > 26) hist.shift();
     trail.setAttribute('points', hist.map(p => p.join(',')).join(' '));
-    if (tg.i !== curShot) { curShot = tg.i; onShot(tg.i, tg.ltr); }
+    if (!rk.init) Object.assign(rk, { l: tg.yL, r: tg.yR, init: true });
+    rk.l += (tg.yL - rk.l) * 0.12; rk.r += (tg.yR - rk.r) * 0.12;
+    if (rL) rL.style.translate = `0 ${(rk.l - RK_HEAD).toFixed(1)}px`;
+    if (rR) rR.style.translate = `0 ${(rk.r - RK_HEAD).toFixed(1)}px`;
+    if (tg.i !== curShot) {
+      const dir = curShot < 0 ? 1 : Math.sign(tg.i - curShot);
+      curShot = tg.i; onShot(tg.i, tg.ltr, dir);
+      if (tg.i < shotSections.length - 1 && gameShown) { gameShown = false; gameOver.classList.remove('show'); }
+    }
     card.classList.toggle('on', scrollY > innerHeight * 0.5);
     matchEl.classList.toggle('on-dark', shotSections[tg.i].classList.contains('dark'));
     if (tg.i === shotSections.length - 1 && (tg.t > 0.55 || scrollY + innerHeight >= document.documentElement.scrollHeight - 4)) gameDone();

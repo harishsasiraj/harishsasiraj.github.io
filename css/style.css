@@ -633,3 +633,6 @@ section[id], main#top { scroll-margin-top: 70px; }
 .to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 640px) { .to-top { left: 10px; bottom: 10px; width: 46px; height: 46px; } }
 .footer { padding-bottom: 5.5rem; }
+
+/* Rackets follow the shuttle's height (v9) */
+.racket { top: 0; margin-top: 0; will-change: translate, transform; }
