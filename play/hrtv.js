@@ -661,3 +661,17 @@ const CERTS = [
   });
 
 })();
+
+/* Scout's pick: hiring switch */
+(function () {
+  var box = document.querySelector('.scout-hire'); if (!box) return;
+  var tabs = box.querySelectorAll('.tv-hire-tabs button'), panels = box.querySelectorAll('.tv-hire-panel');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var r = t.getAttribute('data-role');
+      tabs.forEach(function (b) { var on = b === t; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      panels.forEach(function (p) { var on = p.getAttribute('data-role') === r; p.classList.toggle('is-on', on); p.hidden = !on; });
+    });
+  });
+})();
