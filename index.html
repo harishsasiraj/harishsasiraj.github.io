@@ -14,8 +14,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/extras.css?v=1">
 </head>
 <body class="is-loading">
+
+<!-- Coin toss front door (shows once per visitor) -->
+<div class="toss" id="toss" role="dialog" aria-modal="true" aria-label="Coin toss: choose an edition" hidden>
+  <a class="toss-skip mono" href="#" id="tossSkip">Skip the toss ▸</a>
+  <div class="toss-inner">
+    <p class="toss-k mono">Harish Rajasekaran · The Long Rally</p>
+    <h2 class="toss-h">Every match starts<br>with <em>a toss.</em></h2>
+    <p class="toss-sub">One story, two editions. Toss the coin, then choose how you want to meet me.</p>
+    <div class="coin-wrap" aria-hidden="true">
+      <div class="coin" id="coin">
+        <div class="face f-front"><span>HR</span><small>Serve</small></div>
+        <div class="face f-back"><svg viewBox="0 0 64 64" fill="none" stroke="#3a2a10" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="50" r="8" fill="#3a2a10"/><path d="M26 44 L14 10 M38 44 L50 10 M30 43 L26 8 M34 43 L38 8 M14 10 Q32 2 50 10"/></svg><small>Receive</small></div>
+      </div>
+      <div class="coin-shadow"></div>
+    </div>
+    <button class="toss-btn" id="tossBtn" type="button">Toss the coin</button>
+    <div class="toss-pick" id="tossPick" hidden>
+      <p class="toss-res mono" id="tossRes"></p>
+      <h3>You won the toss. Your call.</h3>
+      <div class="toss-opts">
+        <button class="opt" id="optServe" type="button"><span>Serve</span><b>Professional edition</b><small>The full story, clean and recruiter ready</small></button>
+        <a class="opt" id="optRecv" href="play/"><span>Receive</span><b>HRTV edition</b><small>The same story as a night sports channel</small></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>(function(){try{if(!localStorage.getItem('hr_toss')&&!location.hash&&!/notoss/.test(location.search)){document.getElementById('toss').hidden=false;document.documentElement.classList.add('tossing');}}catch(e){}})();</script>
 
 <!--
   HOW TO EDIT THIS SITE
@@ -188,6 +216,7 @@
         <p class="kicker mono reveal">02 · My journey</p>
         <h2 class="reveal">From competing<br><em>to managing.</em></h2>
         <p class="chapter-sub reveal">Five phases, each one a lesson I still carry. Scroll to travel through them, or tap a phase to jump.</p>
+        <p class="chal-hint mono reveal"><span class="chal" aria-hidden="true">Challenge</span> Doubt a claim? Challenge it for the replay and the proof.</p>
       </header>
 
       <div class="journey-pin" id="journeyPin">
@@ -212,7 +241,7 @@
             <p class="phase-no mono">Phase 01 · DAV Public School, Chennai</p>
             <h3>Where responsibility started.</h3>
             <p>At school I was the cricket captain and later the school sports captain. As captain I led
-              the team to zonal and cluster championships. As sports captain I was the link between the
+              the team to zonal and cluster championships.<button class="chal" type="button" data-claim="Captained the school team to zonal and cluster championships" data-ev="images/school-trophy.jpg::School sports championship day">Challenge</button> As sports captain I was the link between the
               sports teachers and the school management, which meant listening to both sides and getting
               things done in between.</p>
             <p>I also ran the 400m. Nobody enjoys the last hundred metres. You learn to finish anyway.</p>
@@ -230,7 +259,7 @@
             <p class="phase-no mono">Phase 02 · IISM, Mumbai</p>
             <h3>Seeing sport as a business.</h3>
             <p>I studied for a Bachelor of Sports Management at the International Institute of Sports
-              Management and graduated as batch topper. For the first time I saw everything behind a match:
+              Management and graduated as batch topper.<button class="chal" type="button" data-claim="Batch topper, Bachelor of Sports Management, IISM Mumbai" data-ev="images/convocation-medal.jpg::Batch topper medal, IISM|images/convocation-stage.jpg::On stage at the degree ceremony">Challenge</button> For the first time I saw everything behind a match:
               fixtures, registrations, volunteers, budgets and a hundred small decisions.</p>
             <p>In 2021 I was student lead for the singles event at the Speedprint Open Badminton Tournament,
               and in 2023 I assisted strength and conditioning sessions at Sports Dynamix.</p>
@@ -248,7 +277,7 @@
             <p class="phase-no mono">Phase 03 · Competitive badminton</p>
             <h3>Three years of early mornings.</h3>
             <p>After my degree I gave badminton three serious years. I won district and state level
-              tournaments, broke into the Top 20 of the state rankings, and stepped onto national courts
+              tournaments<button class="chal" type="button" data-claim="Won district and state level badminton tournaments" data-ev="images/trophy-chennai.jpg::Winner&#39;s trophy, Chennai|images/trophy-final.jpg::Final day, trophy in hand">Challenge</button>, broke into the Top 20 of the state rankings, and stepped onto national courts
               as a participant.</p>
             <p>Nationals showed me how far I had come, and how far the top still is. Both were useful to know.</p>
             <blockquote class="lesson"><span class="mono">What I kept</span>I handle pressure well when I'm prepared. So I prepare.</blockquote>
@@ -875,5 +904,32 @@
   window.addEventListener('pageshow', function(){ document.body.classList.remove('switching-off'); });
 })();
 </script>
+
+<!-- Challenge: line call review -->
+<div class="review" id="review" role="dialog" aria-modal="true" aria-label="Challenge review" hidden>
+  <div class="rv-box">
+    <div class="rv-top"><span class="mono rv-live">Challenge · Line call review</span><button class="rv-close" type="button">Close</button></div>
+    <p class="rv-claim"><small>The claim</small><b></b></p>
+    <div class="rv-court" aria-hidden="true">
+      <svg viewBox="0 0 800 170" preserveAspectRatio="none">
+        <rect x="20" y="15" width="760" height="140" fill="none" stroke="#F6F1E8" stroke-width="3"/>
+        <line x1="400" y1="15" x2="400" y2="155" stroke="#F6F1E8" stroke-width="3"/>
+        <line x1="20" y1="35" x2="780" y2="35" stroke="#F6F1E8" stroke-width="2" opacity=".7"/>
+        <line x1="20" y1="135" x2="780" y2="135" stroke="#F6F1E8" stroke-width="2" opacity=".7"/>
+        <line x1="700" y1="15" x2="700" y2="155" stroke="#F6F1E8" stroke-width="3"/>
+        <path class="rv-path" d="M90 120 Q 400 -40 700 92" fill="none" stroke="#CB4B2F" stroke-width="3" stroke-dasharray="8 7"/>
+        <ellipse class="rv-mark" cx="700" cy="92" rx="11" ry="7" fill="#F6F1E8" stroke="#CB4B2F" stroke-width="3"/>
+      </svg>
+      <span class="rv-zoom"></span>
+      <span class="rv-call">IN</span>
+    </div>
+    <div class="rv-ev">
+      <p class="mono">The evidence</p>
+      <div class="rv-imgs"></div>
+      <p class="rv-note"></p>
+    </div>
+  </div>
+</div>
+<script src="js/extras.js?v=1"></script>
 </body>
 </html>

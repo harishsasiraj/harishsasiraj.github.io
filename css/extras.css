@@ -1,0 +1,110 @@
+/* =========================================================
+   EXTRAS: coin toss front door + Challenge (line call review)
+   ========================================================= */
+html.tossing, html.tossing body { overflow: hidden; }
+
+/* ---- Coin toss ---- */
+.toss { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 30%, #24304a 0%, #1B2333 45%, #111622 100%); color: #F6F1E8;
+  transition: opacity .6s cubic-bezier(.2,.7,.1,1), transform .6s cubic-bezier(.2,.7,.1,1); }
+.toss[hidden] { display: none; }
+.toss.is-out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.toss::before { content: ""; position: absolute; inset: 6% 10%; border: 2px solid rgba(246,241,232,.10);
+  background: linear-gradient(90deg, transparent calc(50% - 1px), rgba(246,241,232,.10) calc(50% - 1px), rgba(246,241,232,.10) calc(50% + 1px), transparent calc(50% + 1px)),
+              linear-gradient(0deg, transparent 18%, rgba(246,241,232,.07) 18%, rgba(246,241,232,.07) calc(18% + 2px), transparent calc(18% + 2px), transparent calc(82% - 2px), rgba(246,241,232,.07) calc(82% - 2px), rgba(246,241,232,.07) 82%, transparent 82%);
+  pointer-events: none; }
+.toss-skip { position: absolute; top: 18px; right: 22px; color: rgba(246,241,232,.6); text-decoration: none; z-index: 2; }
+.toss-skip:hover { color: #fff; }
+.toss-inner { position: relative; z-index: 1; text-align: center; padding: 24px; max-width: 720px; width: 100%; }
+.toss-k { color: #CB4B2F; margin: 0 0 14px; }
+.toss-h { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1; margin: 0; }
+.toss-h em { color: #CB4B2F; }
+.toss-sub { font-family: "Manrope", sans-serif; color: rgba(246,241,232,.72); margin: 14px auto 0; max-width: 440px; font-size: .98rem; }
+.coin-wrap { position: relative; height: 200px; margin: 28px auto 10px; perspective: 900px; }
+.coin { position: absolute; left: 50%; top: 40px; width: 128px; height: 128px; margin-left: -64px; transform-style: preserve-3d; transform: rotateY(0deg); }
+.coin .face { position: absolute; inset: 0; border-radius: 50%; display: grid; place-content: center; gap: 2px; backface-visibility: hidden;
+  background: radial-gradient(circle at 35% 30%, #f3d9a4, #c99a4a 55%, #8f6a2c 100%);
+  box-shadow: inset 0 0 0 6px rgba(255,255,255,.18), inset 0 0 0 9px rgba(0,0,0,.12), 0 10px 30px rgba(0,0,0,.35); color: #3a2a10; }
+.coin .face span { font-family: "Bebas Neue", Impact, sans-serif; font-size: 3rem; line-height: 1; letter-spacing: .04em; }
+.coin .face small { font-family: "Space Mono", monospace; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; }
+.coin .face svg { width: 52px; height: 52px; margin: 0 auto; }
+.coin .f-back { transform: rotateY(180deg); }
+.coin.flipping { animation: coinUp 1.6s cubic-bezier(.3,.7,.3,1) forwards; }
+.coin-shadow { position: absolute; left: 50%; bottom: 14px; width: 110px; height: 14px; margin-left: -55px; border-radius: 50%; background: rgba(0,0,0,.45); filter: blur(4px); transition: transform .3s; }
+.toss.is-flipping .coin-shadow { animation: shadowUp 1.6s cubic-bezier(.3,.7,.3,1) forwards; }
+@keyframes coinUp { 0% { top: 40px; } 45% { top: -60px; } 100% { top: 40px; } }
+@keyframes shadowUp { 0%,100% { transform: scale(1); opacity: 1; } 45% { transform: scale(.45); opacity: .4; } }
+.toss-btn { font-family: "Space Mono", monospace; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
+  background: #CB4B2F; color: #fff; border: 0; border-radius: 999px; padding: 15px 30px; box-shadow: 0 0 0 0 rgba(203,75,47,.6); animation: tossPulse 2s infinite; }
+.toss-btn:hover { background: #b23f26; }
+.toss-btn[disabled] { opacity: .5; animation: none; cursor: default; }
+@keyframes tossPulse { 0% { box-shadow: 0 0 0 0 rgba(203,75,47,.55); } 70% { box-shadow: 0 0 0 16px rgba(203,75,47,0); } 100% { box-shadow: 0 0 0 0 rgba(203,75,47,0); } }
+.toss-pick { animation: pickIn .5s cubic-bezier(.2,.7,.1,1); }
+.toss-pick[hidden] { display: none; }
+@keyframes pickIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.toss-res { color: #CB4B2F; margin: 0 0 6px; }
+.toss-pick h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.9rem; margin: 0 0 18px; }
+.toss-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.opt { display: grid; gap: 4px; text-align: left; padding: 18px 20px; border-radius: 14px; cursor: pointer; text-decoration: none; font: inherit;
+  border: 1px solid rgba(246,241,232,.22); background: rgba(246,241,232,.05); color: #F6F1E8; transition: transform .25s, background .25s, border-color .25s; }
+.opt:hover, .opt:focus-visible { transform: translateY(-3px); background: rgba(246,241,232,.1); border-color: #CB4B2F; outline: none; }
+.opt span { font-family: "Space Mono", monospace; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #CB4B2F; }
+.opt b { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.45rem; }
+.opt small { font-family: "Manrope", sans-serif; color: rgba(246,241,232,.65); font-size: .82rem; }
+.opt.is-pick { border-color: #CB4B2F; background: rgba(203,75,47,.14); }
+.opt.is-pick span::after { content: "  · coin's pick"; color: rgba(246,241,232,.6); }
+@media (max-width: 560px) { .toss-opts { grid-template-columns: 1fr; } .coin-wrap { height: 170px; margin-top: 18px; } .toss-pick h3 { font-size: 1.5rem; } }
+
+/* ---- Challenge button ---- */
+.chal { display: inline-flex; align-items: center; gap: 5px; vertical-align: 2px; margin: 0 2px 0 4px; padding: 3px 9px 3px 7px; cursor: pointer;
+  font-family: "Space Mono", monospace; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4;
+  color: #CB4B2F; background: rgba(203,75,47,.08); border: 1px solid rgba(203,75,47,.45); border-radius: 999px; transition: background .2s, color .2s, transform .2s; }
+.chal::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; box-shadow: 0 0 0 2px rgba(203,75,47,.0); animation: chalPing 2.4s infinite; }
+.chal:hover, .chal:focus-visible { background: #CB4B2F; color: #fff; transform: translateY(-1px); outline: none; }
+@keyframes chalPing { 0%,60%,100% { box-shadow: 0 0 0 0 rgba(203,75,47,.5); } 30% { box-shadow: 0 0 0 5px rgba(203,75,47,0); } }
+.chal-hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted, #6B6660); }
+.chal-hint .chal { pointer-events: none; }
+
+/* ---- Review overlay ---- */
+.review { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 20px; background: rgba(12,15,22,.86); backdrop-filter: blur(4px); }
+.review[hidden] { display: none; }
+.rv-box { position: relative; width: min(880px, 100%); max-height: 92vh; overflow: auto; background: #1B2333; color: #F6F1E8; border-radius: 18px; padding: 22px 24px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: pickIn .35s cubic-bezier(.2,.7,.1,1); }
+.rv-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rv-top .mono { color: #CB4B2F; }
+.rv-live { display: inline-flex; align-items: center; gap: 6px; }
+.rv-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #CB4B2F; animation: blinkDot 1s infinite; }
+@keyframes blinkDot { 50% { opacity: .2; } }
+.rv-close { font-family: "Space Mono", monospace; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; background: none; border: 1px solid rgba(246,241,232,.3); color: #F6F1E8; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.rv-close:hover { border-color: #CB4B2F; color: #CB4B2F; }
+.rv-claim { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(1.4rem, 3vw, 2rem); margin: 12px 0 14px; line-height: 1.1; }
+.rv-claim small { display: block; font-family: "Space Mono", monospace; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(246,241,232,.55); margin-bottom: 6px; }
+.rv-court { position: relative; border-radius: 12px; overflow: hidden; background: #2b6f4e; height: 170px; }
+.rv-court svg { width: 100%; height: 100%; display: block; }
+.rv-path { stroke-dasharray: 600; stroke-dashoffset: 600; }
+.review.play .rv-path { animation: drawPath 1.1s .2s cubic-bezier(.3,.6,.4,1) forwards; }
+.rv-mark { opacity: 0; transform-origin: center; transform-box: fill-box; }
+.review.play .rv-mark { animation: markIn .4s 1.25s forwards; }
+.rv-zoom { position: absolute; right: 16px; top: 16px; width: 92px; height: 92px; border-radius: 50%; border: 2px solid #F6F1E8; background: #2b6f4e; overflow: hidden; opacity: 0; transform: scale(.6); }
+.rv-zoom::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; background: #F6F1E8; }
+.rv-zoom::after { content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -20px 0 0 -13px; border-radius: 50%; background: #F6F1E8; box-shadow: 0 0 0 3px #CB4B2F; }
+.review.play .rv-zoom { animation: zoomIn .45s 1.5s forwards; }
+.rv-call { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(1.6) rotate(-6deg); font-family: "Bebas Neue", Impact, sans-serif; font-size: 4.2rem; letter-spacing: .06em;
+  color: #fff; background: #CB4B2F; padding: 0 20px; border-radius: 8px; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.review.play .rv-call { animation: stamp .45s 1.95s cubic-bezier(.2,1.4,.4,1) forwards; }
+@keyframes drawPath { to { stroke-dashoffset: 0; } }
+@keyframes markIn { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes zoomIn { to { opacity: 1; transform: scale(1); } }
+@keyframes stamp { to { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(-6deg); } }
+.rv-ev { margin-top: 16px; opacity: 0; transform: translateY(10px); }
+.review.play .rv-ev { animation: pickIn .5s 2.4s forwards; }
+.rv-ev .mono { color: rgba(246,241,232,.6); margin: 0 0 10px; }
+.rv-imgs { display: flex; gap: 12px; }
+.rv-imgs figure { margin: 0; flex: 1; min-width: 0; background: #111622; border-radius: 10px; overflow: hidden; }
+.rv-imgs img { display: block; width: 100%; height: 300px; object-fit: contain; background: #111622; }
+.rv-imgs figcaption { font-family: "Caveat", cursive; font-size: 1.15rem; color: #CB4B2F; padding: 6px 10px 8px; }
+.rv-note { font-family: "Manrope", sans-serif; font-size: .82rem; color: rgba(246,241,232,.6); margin: 12px 0 0; }
+@media (max-width: 560px) { .rv-imgs { flex-direction: column; } .rv-imgs img { height: 240px; } .rv-court { height: 130px; } .rv-zoom { width: 70px; height: 70px; } .rv-call { font-size: 3rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .coin.flipping, .toss.is-flipping .coin-shadow, .toss-btn, .chal::before { animation: none !important; }
+  .review.play .rv-path, .review.play .rv-mark, .review.play .rv-zoom, .review.play .rv-call, .review.play .rv-ev { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
