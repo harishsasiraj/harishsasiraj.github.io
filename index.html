@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=19">
-  <link rel="stylesheet" href="css/extras.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/extras.css?v=4">
 </head>
 <body class="is-loading">
 
@@ -130,6 +130,8 @@
         </h1>
 
         <p class="hero-name reveal">Harish Rajasekaran</p>
+        <p class="hero-pitch reveal">An athlete's discipline, a leader's mindset, and a manager's approach to getting things done.</p>
+        <p class="hero-seek mono reveal"><span class="seek-dot" aria-hidden="true"></span>Seeking a Summer Internship 2027 in Operations, Project Management, Business Operations and Growth.</p>
 
         <p class="hero-intro reveal">
           I've spent most of my life on a badminton court. I studied the business of sport, competed
@@ -209,6 +211,43 @@
     <p class="net-note note" aria-hidden="true">over the net, every single time.</p>
   </div>
 
+  <!-- What I bring + hiring switch (recruiter view) -->
+  <div class="bring" id="bring" aria-label="What I bring">
+    <div class="wrap">
+      <p class="kicker mono reveal">For recruiters · What I bring</p>
+      <div class="bring-grid">
+        <article class="bring-item reveal"><span class="bring-no mono">01</span><h3>Discipline and consistency</h3><p>Built through competitive sport while balancing academics and multiple responsibilities.</p></article>
+        <article class="bring-item reveal"><span class="bring-no mono">02</span><h3>Leadership and coordination</h3><p>Comfortable organising people, delegating and managing teams.</p></article>
+        <article class="bring-item reveal"><span class="bring-no mono">03</span><h3>Execution under pressure</h3><p>Committed, solves problems, and works to deadlines.</p></article>
+      </div>
+
+      <div class="hire reveal">
+        <p class="hire-q">What are you <em>hiring for?</em></p>
+        <div class="hire-tabs" role="tablist" aria-label="Choose a role">
+          <button role="tab" aria-selected="true" class="is-on" data-role="ops">Operations &amp; Supply Chain</button>
+          <button role="tab" aria-selected="false" data-role="pm">Project Management &amp; Business Operations</button>
+          <button role="tab" aria-selected="false" data-role="growth">Growth &amp; Business Strategy</button>
+        </div>
+        <div class="hire-panel is-on" data-role="ops" role="tabpanel">
+          <div class="proof"><span class="mono">Caplexus Capital</span><p>Can use data-driven supplier analysis to evaluate cost, quality and operational trade-offs.</p></div>
+          <div class="proof"><span class="mono">Speedprint Open</span><p>Can coordinate people, manage logistics and execute an event from planning to completion.</p></div>
+          <div class="proof"><span class="mono">The Court Badminton Academy</span><p>Experienced in training, motivating and managing groups of 11 to 15 players.</p></div>
+        </div>
+        <div class="hire-panel" data-role="pm" role="tabpanel" hidden>
+          <div class="proof"><span class="mono">Speedprint Open</span><p>Can coordinate people, manage logistics and execute an event from planning to completion.</p></div>
+          <div class="proof"><span class="mono">Royal Challengers Bengaluru</span><p>Comfortable working with data, maintaining accuracy and meeting deadlines in a fast-paced sports environment.</p></div>
+          <div class="proof"><span class="mono">CESSA, IIT Madras</span><p>Can contribute to structured, research-driven teams and translate information into meaningful insights.</p></div>
+        </div>
+        <div class="hire-panel" data-role="growth" role="tabpanel" hidden>
+          <div class="proof"><span class="mono">Westside</span><p>Can turn customer insights into prioritised product improvements and an actionable business plan.</p></div>
+          <div class="proof"><span class="mono">Caplexus Capital</span><p>Can use data-driven supplier analysis to evaluate cost, quality and operational trade-offs.</p></div>
+          <div class="proof"><span class="mono">CESSA, IIT Madras</span><p>Can contribute to structured, research-driven teams and translate information into meaningful insights.</p></div>
+        </div>
+        <a class="hire-more mono" href="#experiences">See the full stories &#8594;</a>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== 02 JOURNEY ===================== -->
   <section data-shot="Clear" class="chapter journey" id="journey">
     <div class="wrap">
@@ -263,6 +302,10 @@
               fixtures, registrations, volunteers, budgets and a hundred small decisions.</p>
             <p>In 2021 I was student lead for the singles event at the Speedprint Open Badminton Tournament,
               and in 2023 I assisted strength and conditioning sessions at Sports Dynamix.</p>
+            <ul class="for-you-list">
+              <li><span class="mono">For you · Batch topper</span>Demonstrates consistent academic performance, discipline and commitment to learning.</li>
+              <li><span class="mono">For you · Sports Dynamix</span>Understands performance tracking, structured training routines and continuous improvement.</li>
+            </ul>
             <blockquote class="lesson"><span class="mono">What I kept</span>A smooth event looks effortless only because someone handled the details.</blockquote>
           </div>
           <figure class="print tilt-r phase-print">
@@ -423,6 +466,7 @@
               <h3>Royal Challengers Bengaluru</h3>
               <p class="card-role">Academic Assistant Analyst</p>
               <p>The analysis team needed specific footage of specific players, fast.</p>
+              <p class="for-you"><span class="mono">For you</span>Comfortable working with data, maintaining accuracy and meeting deadlines in a fast-paced sports environment.</p>
               <span class="flip-hint mono">turn over</span>
             </div>
             <div class="card-face back">
@@ -442,6 +486,7 @@
               <h3>CESSA, IIT Madras</h3>
               <p class="card-role">Project Assistant</p>
               <p>A research centre studying how athletes perform, and why.</p>
+              <p class="for-you"><span class="mono">For you</span>Can contribute to structured, research-driven teams and translate information into meaningful insights.</p>
               <span class="flip-hint mono">turn over</span>
             </div>
             <div class="card-face back">
@@ -461,6 +506,7 @@
               <h3>The Court Badminton Academy</h3>
               <p class="card-role">Assistant Badminton Coach</p>
               <p>Groups of 11 to 15 players, each at a different level.</p>
+              <p class="for-you"><span class="mono">For you</span>Experienced in training, motivating and managing groups of 11 to 15 players.</p>
               <span class="flip-hint mono">turn over</span>
             </div>
             <div class="card-face back">
@@ -480,6 +526,7 @@
               <h3>Speedprint Open Badminton Tournament</h3>
               <p class="card-role">Student Lead, Singles Event</p>
               <p>A full singles draw, one venue, and strict capacity and timing limits.</p>
+              <p class="for-you"><span class="mono">For you</span>Can coordinate people, manage logistics and execute an event from planning to completion.</p>
               <span class="flip-hint mono">turn over</span>
             </div>
             <div class="card-face back">
@@ -499,6 +546,7 @@
               <h3>School Sports Captain and Cricket Captain</h3>
               <p class="card-role">Two roles, one lesson</p>
               <p>A team to lead on the field, and a school to represent off it.</p>
+              <p class="for-you"><span class="mono">For you</span>Developed leadership early through team coordination, responsibility and competitive sports.</p>
               <span class="flip-hint mono">turn over</span>
             </div>
             <div class="card-face back">
@@ -518,6 +566,7 @@
               <h3>Caplexus Capital</h3>
               <p class="card-role">Supply Chain and Operations Analyst</p>
               <p>A GenAI based, consulting style project on supply chain and operations.</p>
+              <p class="for-you"><span class="mono">For you</span>Can use data-driven supplier analysis to evaluate cost, quality and operational trade-offs.</p>
               <span class="flip-hint mono">turn over</span>
             </div>
             <div class="card-face back">
@@ -537,6 +586,7 @@
               <h3>Westside</h3>
               <p class="card-role">Product Strategy and Development</p>
               <p>A retail brand's digital product, looked at from every angle.</p>
+              <p class="for-you"><span class="mono">For you</span>Can turn customer insights into prioritised product improvements and an actionable business plan.</p>
               <span class="flip-hint mono">turn over</span>
             </div>
             <div class="card-face back">
@@ -830,6 +880,7 @@
         <h2 class="connect-title reveal">The rally<br><em>continues.</em></h2>
         <p class="connect-text reveal">I'm always happy to talk about sport, operations, people, or anything you're
           building. If something here caught your eye, say hello.</p>
+        <p class="connect-seek reveal"><span class="mono">Currently looking for</span>A Summer Internship 2027 (May to July/August) in Operations, Project Management, Business Operations and Growth, across sports and entertainment, consumer brands, retail, startups and supply chain. Open to India, Dubai, the UAE and the GCC.</p>
 
         <div class="links">
           <a class="big-link reveal" href="mailto:dcp26harishrajasekaran@imt.ac.in"><span class="mono">Email</span><span class="link-text">dcp26harishrajasekaran@imt.ac.in</span><span class="arrow" aria-hidden="true">&#8599;</span></a>
@@ -869,7 +920,7 @@
 
 <p class="toast mono" role="status" aria-live="polite"></p>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20"></script>
 <a href="play/" class="tv-mini" id="tvMini" aria-label="Switch to HRTV, the TV edition, at this section"><i aria-hidden="true"></i>Switch to <b>HRTV</b> ▸</a>
 <div class="tv-off" id="tvOff" aria-hidden="true"></div>
 <script>
@@ -930,6 +981,6 @@
     </div>
   </div>
 </div>
-<script src="js/extras.js?v=2"></script>
+<script src="js/extras.js?v=3"></script>
 </body>
 </html>

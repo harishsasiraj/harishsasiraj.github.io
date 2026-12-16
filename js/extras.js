@@ -68,3 +68,16 @@
   rv.addEventListener('click', function (e) { if (e.target === rv) closeRv(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !rv.hidden) closeRv(); });
 })();
+
+/* Hiring switch */
+(function () {
+  var box = document.querySelector('.hire'); if (!box) return;
+  var tabs = box.querySelectorAll('.hire-tabs button'), panels = box.querySelectorAll('.hire-panel');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var r = t.getAttribute('data-role');
+      tabs.forEach(function (b) { var on = b === t; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      panels.forEach(function (p) { var on = p.getAttribute('data-role') === r; p.classList.toggle('is-on', on); p.hidden = !on; });
+    });
+  });
+})();

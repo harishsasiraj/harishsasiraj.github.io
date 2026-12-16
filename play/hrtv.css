@@ -627,3 +627,6 @@ body:not(.off) .led i { background: #FF3B3B; box-shadow: 0 0 10px #FF3B3B; }
 @media (max-width: 820px) { .pro-switch small { display: none; } .pro-switch span { padding: .5rem .7rem; font-size: .6rem; } }
 @media (prefers-reduced-motion: reduce) { .pro-switch span { animation: none; } }
 @media (max-width: 820px) { .top-right #soundBtn, .top-right #homeBtn { display: none; } .top-right { gap: 6px; } }
+.prof-seek { display: flex; align-items: center; gap: .5rem; font: 600 .68rem/1.4 var(--mono, monospace); letter-spacing: .08em; color: #ffd8cc; background: rgba(203,75,47,.18); border: 1px solid rgba(203,75,47,.55); padding: .35rem .6rem; margin: .2rem 0 .7rem; width: fit-content; max-width: 100%; }
+.prof-seek .rec { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #CB4B2F; animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
