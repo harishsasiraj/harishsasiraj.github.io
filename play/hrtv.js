@@ -470,21 +470,21 @@ const CERTS = [
 
   /* Wheel: sideways inside a rail, and at the ends (or on channels without a rail) it changes channel */
   var acc = 0, accT = 0;
+  var railT = 0;
   screen.addEventListener('wheel', function (e) {
     if (!on || window.innerWidth <= 820) return;
     if (tuningLock || Date.now() < cool) { e.preventDefault(); return; }
     var dy = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : 0;
     if (!dy) return;
-    var r = curRail();
+    var r = curRail(), now = Date.now();
+    e.preventDefault();
     if (r && r.scrollWidth > r.clientWidth + 4) {
       var atStart = r.scrollLeft <= 2, atEnd = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
-      /* inside a channel with cards the wheel only scrolls sideways; it never jumps channel */
-      e.preventDefault(); r.scrollLeft += dy * 1.8; acc = 0; return;
+      /* still room in this channel: scroll the row sideways */
+      if ((dy > 0 && !atEnd) || (dy < 0 && !atStart)) { r.style.scrollSnapType = 'none'; r.scrollLeft += dy * 1.8; acc = 0; railT = now; clearTimeout(r._snapT); r._snapT = setTimeout(function () { r.style.scrollSnapType = ''; }, 500); return; }
+      /* just reached the edge: ignore leftover momentum, wait for a fresh push */
+      if (now - railT < 350) { railT = now; return; }
     }
-    if (r) { e.preventDefault(); return; }
-    e.preventDefault();
-    var now = Date.now();
-    if (now < cool) return;
     if (now - accT > 400) acc = 0;
     acc += dy; accT = now;
     if (Math.abs(acc) > 220) { cool = now + 1100; tune(cur + (acc > 0 ? 1 : -1)); acc = 0; }

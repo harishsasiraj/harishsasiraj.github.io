@@ -779,3 +779,27 @@ body.switching-off .tv-off { opacity: 1; transition: opacity .35s .25s; }
 @media (prefers-reduced-motion: reduce) { .tune-tv, .tune-tv::before, .tt-logo, .tt-ant { animation: none !important; transition: none !important; } }
 .tt-logo { white-space: nowrap; display: flex; align-items: center; justify-content: center; }
 @media (max-width: 640px) { .tt-label small { display: none; } .tt-bubble { width: 170px; } }
+/* HRTV button v2: sits in the hero meta row, scrolls away with the page */
+.hero-meta { align-items: center; }
+.tune-tv { position: absolute; right: 0; bottom: calc(100% - 2.2rem); top: auto; transform: translateY(-6px); opacity: 0; transition: transform .6s cubic-bezier(.2,1.4,.4,1), opacity .5s, box-shadow .3s;
+  padding: 7px 16px 7px 7px; border-radius: 16px; gap: 10px; }
+.tune-tv.is-in { transform: none; opacity: 1; }
+.tune-tv::before { display: none; }
+.tune-tv:hover { transform: translateY(-2px); }
+.hero-meta .tune-tv { top: 50%; bottom: auto; margin-top: -40px; }
+.hero-meta .tune-tv.is-in { transform: translateY(-6px); }
+.tune-tv .tt-set { margin-top: 8px; }
+.tune-tv .tt-screen { width: 60px; height: 42px; }
+.tune-tv .tt-logo { font-size: 14px; }
+.tune-tv .tt-label { font-size: .82rem; }
+.tune-tv .tt-label b { font-size: 1.15rem; }
+.hero-meta .tune-tv span { display: revert; }
+.hero-meta .tune-tv .tt-set, .hero-meta .tune-tv .tt-label { display: flex; }
+@media (max-width: 640px) {
+  .hero-meta { padding-right: 150px; min-height: 52px; }
+  .tune-tv .tt-screen { width: 50px; height: 36px; }
+}
+.hero-meta .tune-tv { text-transform: none; letter-spacing: normal; font-family: "Manrope", sans-serif; }
+.hero-meta .tune-tv .tt-logo { display: flex; align-items: center; justify-content: center; letter-spacing: .04em; font-family: "Bebas Neue", sans-serif; }
+.hero-meta .tune-tv .tt-label { flex-direction: column; text-transform: none; }
+.hero-meta .tune-tv .tt-label small { text-transform: uppercase; letter-spacing: .08em; }

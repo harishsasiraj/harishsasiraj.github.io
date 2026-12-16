@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body class="is-loading">
 
@@ -83,6 +83,14 @@
 
     <div class="hero-meta mono">
       <span>The Long Rally</span><span>Chennai to Ghaziabad</span><span>Vol. 01 · 2026</span>
+      <a href="play/" class="tune-tv" id="tuneTv" aria-label="Switch to HRTV, the night TV edition of this site">
+  <span class="tt-set" aria-hidden="true">
+    <i class="tt-ant tt-a1"></i><i class="tt-ant tt-a2"></i>
+    <span class="tt-screen"><canvas id="ttNoise" width="80" height="56"></canvas><span class="tt-logo">HR<em>TV</em></span><span class="tt-live">● ON AIR</span></span>
+    <span class="tt-knobs"><i></i><i></i></span>
+  </span>
+  <span class="tt-label">Tune in to <b>HRTV</b><small>Night edition ▸</small></span>
+</a>
     </div>
 
     <div class="hero-grid">
@@ -833,28 +841,15 @@
 <p class="toast mono" role="status" aria-live="polite"></p>
 
 <script src="js/main.js"></script>
-<a href="play/" class="tune-tv" id="tuneTv" aria-label="Switch to HRTV, the night TV edition of this site">
-  <span class="tt-bubble" id="ttBubble">Psst. This site has a <b>TV edition</b>. Tune in.</span>
-  <span class="tt-set" aria-hidden="true">
-    <i class="tt-ant tt-a1"></i><i class="tt-ant tt-a2"></i>
-    <span class="tt-screen"><canvas id="ttNoise" width="80" height="56"></canvas><span class="tt-logo">HR<em>TV</em></span><span class="tt-live">● ON AIR</span></span>
-    <span class="tt-knobs"><i></i><i></i></span>
-  </span>
-  <span class="tt-label">Tune in to <b>HRTV</b><small>Night edition ▸</small></span>
-</a>
 <div class="tv-off" id="tvOff" aria-hidden="true"></div>
 <script>
 (function(){
-  var a=document.getElementById('tuneTv'), off=document.getElementById('tvOff'), b=document.getElementById('ttBubble');
+  var a=document.getElementById('tuneTv'), off=document.getElementById('tvOff');
   var c=document.getElementById('ttNoise'), x=c.getContext('2d'), img=x.createImageData(80,56);
   function noise(){ for(var i=0;i<img.data.length;i+=4){var v=Math.random()*255|0; img.data[i]=img.data[i+1]=img.data[i+2]=v; img.data[i+3]=255;} x.putImageData(img,0,0); }
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setInterval(noise, reduce?1000:80); noise();
-  setTimeout(function(){ a.classList.add('is-in'); }, 1200);
-  var seen=false; try{ seen=localStorage.getItem('hrtvSeen')==='1'; }catch(e){}
-  setTimeout(function(){ b.classList.add('show'); }, seen?2600:2000);
-  setTimeout(function(){ b.classList.remove('show'); try{localStorage.setItem('hrtvSeen','1');}catch(e){} }, seen?6000:11000);
-  setInterval(function(){ if(!b.classList.contains('show')){ a.classList.remove('nudge'); void a.offsetWidth; a.classList.add('nudge'); } }, 9000);
+  setTimeout(function(){ a.classList.add('is-in'); }, 400);
   a.addEventListener('click', function(e){
     if(reduce||e.metaKey||e.ctrlKey) return;
     e.preventDefault(); document.body.classList.add('switching-off');
