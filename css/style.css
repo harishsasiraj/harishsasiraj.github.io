@@ -613,3 +613,23 @@ section[id], main#top { scroll-margin-top: 70px; }
 .drill-print figcaption { color: var(--accent); }
 .drill-wrap .chapter-sub { margin: 0; text-align: right; }
 @media (max-width: 860px) { .drill-wrap { align-items: flex-start; max-width: 100%; } .drill-wrap .chapter-sub { text-align: left; } }
+
+/* =========================================================
+   CV DOWNLOAD + BACK TO TOP (v8)
+   ========================================================= */
+.nav-cv { color: var(--accent) !important; font-weight: 600; }
+.btn-cv span { display: inline-block; transition: transform .3s var(--ease); }
+.btn-cv:hover span { transform: translateY(3px); }
+.to-top { position: fixed; left: 16px; bottom: 16px; z-index: 46; width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center; align-content: center; gap: 1px; text-decoration: none;
+  background: var(--accent); color: var(--ivory); box-shadow: 0 12px 26px -10px rgba(0,0,0,.45);
+  opacity: 0; visibility: hidden; transform: translateY(24px) scale(.8);
+  transition: opacity .4s var(--ease), transform .4s var(--ease), visibility .4s, background .3s; }
+.to-top.on { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--ink); }
+.to-top:hover svg { transform: translateY(-3px); }
+.to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.to-top .mono { font-size: .56rem; letter-spacing: .08em; text-transform: uppercase; }
+.to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 640px) { .to-top { left: 10px; bottom: 10px; width: 46px; height: 46px; } }
+.footer { padding-bottom: 5.5rem; }

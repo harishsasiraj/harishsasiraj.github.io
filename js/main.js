@@ -441,3 +441,19 @@
 
   console.log('%cHarish Rajasekaran', 'font: italic 20px Georgia; color:#CB4B2F', '\nYou opened the console. Curious. I like that. Say hello: dcp26harishrajasekaran@imt.ac.in');
 })();
+
+/* Back to top button (v8) */
+(function () {
+  var b = document.getElementById('toTop');
+  if (!b) return;
+  var tick = false;
+  function upd() { b.classList.toggle('on', window.scrollY > window.innerHeight * 0.9); tick = false; }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+  });
+  upd();
+})();
